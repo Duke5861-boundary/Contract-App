@@ -1,0 +1,3586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Build Waivers — Contractor Contract Generator, Service Waivers &amp; Work Orders</title>
+  <meta name="description" content="Generate polished, print-ready contractor agreements, HVAC client liability waivers, scope change orders, mechanic work orders, and pre-existing damage waivers in seconds. Built to protect the trades." />
+  <meta name="keywords" content="contractor contract generator, contractor waiver template, hvac service waiver, hvac client liability waiver generator, mechanic work order, exterior painting agreement template, subcontractor scope of work change order, mobile detailing pre-inspection form PDF, pre-existing damage waiver" />
+  <link rel="canonical" href="https://buildwaivers.com/" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://buildwaivers.com/" />
+  <meta property="og:title" content="Build Waivers — Contractor Contract &amp; Liability Waiver Generator" />
+  <meta property="og:description" content="Stop risking high-value jobs on unreadable templates. Generate a polished, professional trade agreement or liability waiver in seconds." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build Waivers — Built to Protect the Trades" />
+  <meta name="twitter:description" content="Self-service contractor document and waiver generator for tradespeople, mechanics, and mobile service pros." />
+
+  <!-- Structured Data (SEO: SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Build Waivers",
+        "url": "https://buildwaivers.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "description": "Self-service contractor contract generator and trade waiver software for residential subcontractors, mechanics, and field service pros.",
+        "offers": [
+          { "@type": "Offer", "name": "Single Professional Export", "price": "8.99", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pro Operator Monthly", "price": "14.99", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pro Operator Annual", "price": "99.00", "priceCurrency": "USD" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need a monthly subscription to use this?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. While we offer a Pro Operator Monthly plan for active tradespeople, casual users can generate a single export for a flat $8.99. It’s a negligible business expense to protect a high-value job." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why shouldn't I just use a standard basic template?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A generic template often lacks critical job-site protections like pre-existing damage waivers or scope creep protection. One unpaid change order costs $1,500+. Protect this job instantly for just $8.99 instead of risking your margins." }
+          },
+          {
+            "@type": "Question",
+            "name": "What types of trades use BuildWaivers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Our contractor contract generator is built for field service pros, contractors, and mechanics across 18 major trades including General Maintenance & Repair (Handymen), Landscaping & Grounds Maintenance, Carpentry & Remodeling, Automotive Mechanics & Service, Electrical, Heavy Equipment Operation, Plumbing & Pipefitting, HVAC & Refrigeration, Welding & Metal Fabrication, Painting, Diesel & Fleet Mechanics, Masonry & Concrete, Heavy Vehicle & Mobile Equipment Repair, Auto Body & Glass Repair, Roofing, Sheet Metal Work, Drywall & Ceiling Installation, and Flooring, Tile & Stone Installation." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are these documents legally binding?",
+            "acceptedAnswer": { "@type": "Answer", "text": "BuildWaivers provides self-service software and template generator software; we are not a law firm and do not provide legal advice. While our templates include standard business protections (like late payment fees and IP retention clauses), no software can guarantee court enforceability. If you require legal advice or guaranteed enforceability for your specific state, you must consult a licensed attorney." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get a refund if I need one?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Refunds are fast and self-serve. You can request a refund directly through the Stripe payment receipt emailed to you immediately after your purchase. Simply open the receipt and follow the link to manage your order." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Analytics 4 (Replace YOUR_TRACKING_ID with live GA4 Measurement ID G-XXXXXXXXXX) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_TRACKING_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'YOUR_TRACKING_ID');
+
+    function trackPaywallTrigger() {
+      if (typeof gtag === 'function') {
+        gtag('event', 'paywall_viewed', { 'event_category': 'monetization' });
+      }
+    }
+    function trackEvent(name, params) {
+      if (typeof gtag === 'function') {
+        gtag('event', name, params || {});
+      }
+    }
+  </script>
+
+  <!-- Typography: Inter + Dancing Script (Type-to-Sign cursive) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Three.js + Client-Side Export Engines (PDF-Lib + html2canvas) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #0a0c0e;
+      --bg-deep: #0f1115;
+      --bg-mid-1: #16191f;
+      --bg-mid-2: #1c2027;
+      --bg-facet: #242933;
+      --seam: rgba(47, 54, 67, 0.35);
+
+      /* Translucent charcoal black blocks so animated 3D Three.js waves visibly flow behind cards */
+      --card-bg: rgba(20, 23, 29, 0.80);
+      --card-bg-alt: rgba(24, 27, 34, 0.84);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --card-border-strong: #2a2e39;
+
+      --bubble-bg: #f4f6f9;
+      --bubble-bg-focus: #ffffff;
+      --bubble-text: #11141a;
+      --bubble-placeholder: #6b7280;
+      --bubble-label: #475569;
+
+      --text-primary: #f1f3f5;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-paper: 0 20px 40px rgba(0, 0, 0, 0.52), 0 6px 16px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #0b0d10;
+      /* Self-contained matte carbon diagonal fallback beneath animated Three.js WebGL canvas */
+      background-image:
+        linear-gradient(135deg, #0a0c0e 0%, #0f1115 26%, #16191f 52%, #1c2027 78%, #101318 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Non-blocking Animated 3D Three.js WebGL Layer */
+    #bg-three-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Subtle animated SVG vector wave contour layer blended cleanly over WebGL */
+    .bg-wave-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232f3643' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%2316191f' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-80,210 C240,90 540,340 890,190 C1160,75 1320,230 1540,150' fill='none' stroke='%23475569' stroke-opacity='0.30' stroke-width='1.4'/%3E%3Cpath d='M-80,380 C260,260 560,490 910,345 C1180,235 1340,380 1540,305' fill='none' stroke='%23475569' stroke-opacity='0.26' stroke-width='1.3'/%3E%3Cpath d='M-80,565 C280,445 580,665 935,525 C1200,420 1350,555 1540,485' fill='none' stroke='%23475569' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M-80,740 C300,635 600,825 960,695 C1210,605 1360,720 1540,660' fill='none' stroke='%23475569' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpolygon points='0,0 640,0 0,640' fill='url(%23g1)'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 20px 64px;
+    }
+
+    /* Top Header: Top-Left Uber-Style Brand Logo + Concise 1-2 Sentence Explanation */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 4px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 22px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-width: 720px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .brand-wordmark-wrap {
+      background: linear-gradient(145deg, #1e222b 0%, #101318 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand-wordmark {
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: #f4f6f8;
+      background: linear-gradient(180deg, #ffffff 0%, #e5e9f0 65%, #c9d1dc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 0 #14171d);
+      padding: 7px 15px 8px;
+    }
+
+    .site-explanation {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.52;
+      color: var(--text-secondary);
+      max-width: 660px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ssl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(20, 23, 29, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .ssl-pill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--success);
+      flex-shrink: 0;
+    }
+
+    .tier-status-pill {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      color: #a7f3d0;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    body.bw-paid-user .tier-status-pill {
+      display: inline-flex;
+    }
+
+    /* Verification / Status Banner */
+    .status-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .status-banner.show { display: flex; }
+    .status-banner.success {
+      background: rgba(16, 185, 129, 0.20);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #d1fae5;
+    }
+    .status-banner.error {
+      background: rgba(239, 68, 68, 0.20);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fee2e2;
+    }
+    .status-banner.info {
+      background: rgba(59, 130, 246, 0.20);
+      border: 1px solid rgba(59, 130, 246, 0.50);
+      color: #dbeafe;
+    }
+    .status-banner button {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* Main Workspace Grid:
+       Desktop: Left = Form + CTA, Right = Sticky Live Cardstock Preview
+       Mobile:  Stacked naturally -> Form + Signatures -> Live Cardstock Preview -> CTA (NO tab switcher!)
+    */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(390px, 505px) minmax(0, 1fr);
+      grid-template-areas:
+        "builder preview"
+        "cta preview";
+      gap: 18px 24px;
+      align-items: start;
+    }
+
+    .builder-column {
+      grid-area: builder;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .preview-column {
+      grid-area: preview;
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cta-column {
+      grid-area: cta;
+    }
+
+    /* Translucent Charcoal Black Input Cards */
+    .input-card {
+      background: linear-gradient(180deg, var(--card-bg-alt) 0%, var(--card-bg) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Floating Label Soft-White Input Bubbles (generous top padding so labels never collide with text) */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .float-field {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .float-field input,
+    .float-field select,
+    .float-field textarea {
+      width: 100%;
+      background: var(--bubble-bg);
+      color: var(--bubble-text);
+      border: 2px solid transparent;
+      border-radius: 13px;
+      padding: 26px 14px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      outline: none;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      min-height: 58px;
+    }
+
+    .float-field textarea {
+      min-height: 108px;
+      padding-top: 28px;
+      resize: vertical;
+      line-height: 1.48;
+    }
+
+    .float-field input::placeholder,
+    .float-field textarea::placeholder {
+      color: var(--bubble-placeholder);
+      font-weight: 400;
+    }
+
+    .float-field input:focus,
+    .float-field select:focus,
+    .float-field textarea:focus {
+      background: var(--bubble-bg-focus);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+
+    .float-field label {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--bubble-label);
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    /* Template Selector */
+    .template-select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .template-desc {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Logo Upload Tease Box */
+    .logo-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo-drop-btn {
+      flex: 1;
+      min-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--bubble-bg);
+      color: var(--bubble-text);
+      border: 2px dashed #94a3b8;
+      border-radius: 13px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .logo-drop-btn:hover {
+      background: #ffffff;
+      border-color: var(--accent);
+    }
+    .logo-thumb-wrap {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      padding: 6px 10px;
+      border-radius: 11px;
+    }
+    .logo-thumb-wrap.has-logo { display: inline-flex; }
+    .logo-thumb-wrap img {
+      height: 36px;
+      max-width: 90px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 3px;
+      border-radius: 6px;
+    }
+    .btn-ghost-sm {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost-sm:hover { background: rgba(255, 255, 255, 0.18); }
+    .pro-tease-note {
+      margin: 10px 0 0;
+      font-size: 0.77rem;
+      color: #93c5fd;
+      line-height: 1.45;
+    }
+
+    /* Safeguards & Dynamic Value Toggles */
+    .safeguard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .safeguard-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 12px 13px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .safeguard-item.active {
+      background: rgba(59, 130, 246, 0.10);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .toggle-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Native-App Toggle Switch */
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #2c3240;
+      border-radius: 999px;
+      transition: 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 2px;
+      top: 2px;
+      background: #f1f3f5;
+      border-radius: 50%;
+      transition: 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+    .switch input:checked + .slider {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+      background: #ffffff;
+    }
+
+    .safeguard-inputs {
+      display: none;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 10px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .safeguard-item.active .safeguard-inputs {
+      display: grid;
+    }
+    .safeguard-inputs.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    /* E-Signature Controls */
+    .sig-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sig-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(15, 18, 23, 0.9);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sig-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sig-mode-btn.active {
+      background: var(--bubble-bg);
+      color: #0f1115;
+    }
+
+    .sig-canvas-shell {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      overflow: hidden;
+      position: relative;
+    }
+    .sig-canvas {
+      display: block;
+      width: 100%;
+      height: 124px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .sig-canvas-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.74rem;
+      color: #475569;
+    }
+    .sig-clear-btn {
+      background: #e2e8f0;
+      border: none;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sig-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.09);
+      margin: 4px 0;
+    }
+
+    /* Primary CTA & Post-Payment Export Panel */
+    .cta-card {
+      background: linear-gradient(145deg, rgba(26, 32, 44, 0.88) 0%, rgba(20, 23, 29, 0.86) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-primary-generate {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 17px 20px;
+      font-family: inherit;
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-primary-generate:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-primary-generate:active { transform: translateY(0); }
+
+    body.bw-paid-user .locked-cta-wrap { display: none; }
+
+    .unlocked-export-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    body.bw-paid-user .unlocked-export-wrap { display: flex; }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-export {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-export.pdf { background: #ffffff; color: #0f1115; }
+    .btn-export.word { background: #1e3a8a; color: #ffffff; border-color: #3b82f6; }
+    .btn-export.png { background: #242933; color: #f1f3f5; }
+    .btn-export.share { background: #065f46; color: #ecfdf5; border-color: #10b981; }
+    .btn-export:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .single-reset-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      font-size: 0.78rem;
+      color: #fde68a;
+    }
+
+    /* Payment Brand Trust Strip — STRICTLY TOP 5 U.S. STRIPE METHODS */
+    .trust-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .trust-caption {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: center;
+    }
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+    .pay-badge {
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #111827;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .pay-badge svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+    .pay-badge.stripe { color: #635bff; }
+    .pay-badge.cards { color: #0f172a; }
+    .pay-badge.apple { color: #000000; }
+    .pay-badge.google { color: #1f2937; }
+    .pay-badge.cashapp { color: #00a832; }
+
+    /* Live Preview Toolbar & Fine Cardstock Paper */
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      background: rgba(20, 23, 29, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .live-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+    }
+
+    .paper-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 4px 0 8px;
+    }
+
+    /* Crisp Physical Fine Cardstock Paper — US Letter 8.5 x 11 */
+    .document-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 816px;
+      min-height: 1056px;
+      background-color: #ffffff;
+      /* Subtle fine cardstock paper texture sheen */
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.022) 1px, transparent 0),
+        linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+      background-size: 14px 14px, 100% 100%;
+      color: #111827;
+      border-radius: 4px;
+      padding: 50px 52px 46px;
+      box-shadow: var(--shadow-paper);
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* DENSE, TIGHTLY SPACED REPEATING DIAGONAL WATERMARK */
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      user-select: none;
+      background-repeat: repeat;
+      background-size: 195px 108px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='195' height='108' viewBox='0 0 195 108'%3E%3Cg transform='rotate(-30 97 54)'%3E%3Ctext x='97' y='48' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='10.2' font-weight='800' letter-spacing='0.8' fill='%23b91c1c' fill-opacity='0.24'%3EPREVIEW - INVALID FOR LEGAL USE%3C/text%3E%3Ctext x='97' y='69' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='8.6' font-weight='700' letter-spacing='0.7' fill='%230f172a' fill-opacity='0.15'%3EBUILDWAIVERS.COM UNPAID PREVIEW%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    body.bw-paid-user .watermark-layer,
+    .document-sheet.exporting-clean .watermark-layer {
+      display: none !important;
+    }
+
+    /* Document Internal Typography & Layout */
+    .doc-content {
+      position: relative;
+      z-index: 2;
+      font-size: 12.6px;
+      line-height: 1.56;
+      color: #1e293b;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #0f172a;
+      margin-bottom: 18px;
+    }
+
+    .doc-header-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .doc-category-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .doc-main-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .doc-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Pro Logo Aesthetic Top-Right Letterhead Placement */
+    .doc-logo-box {
+      flex-shrink: 0;
+      max-width: 170px;
+      max-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .doc-logo-box img {
+      max-width: 170px;
+      max-height: 76px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .doc-parties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .doc-parties-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .doc-party-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .doc-party-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .doc-party-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .doc-party-line {
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .doc-section {
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+
+    .doc-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 5px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+
+    .doc-scope-box {
+      background: #f8fafc;
+      border-left: 3px solid #0f172a;
+      padding: 10px 13px;
+      border-radius: 0 6px 6px 0;
+      white-space: pre-wrap;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+    .doc-price-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .doc-clause-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .doc-clause-item {
+      font-size: 11.8px;
+      line-height: 1.54;
+      color: #1e293b;
+    }
+    .doc-clause-item strong {
+      color: #0f172a;
+    }
+
+    /* Signatures & Audit Trail on Cardstock */
+    .doc-signatures {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1.5px solid #cbd5e1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      page-break-inside: avoid;
+    }
+
+    .doc-sig-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .doc-sig-role {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+
+    .doc-sig-render {
+      height: 58px;
+      border-bottom: 1.5px solid #0f172a;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 4px;
+    }
+
+    .doc-sig-render img {
+      max-height: 52px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .doc-sig-typed {
+      font-family: 'Dancing Script', cursive;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1;
+    }
+
+    .doc-sig-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: #475569;
+    }
+
+    .doc-audit-stamp {
+      margin-top: 18px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 6px;
+      font-size: 10px;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .doc-audit-stamp strong { color: #0f172a; }
+
+    .doc-footer-disclaimer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 9.2px;
+      color: #64748b;
+      line-height: 1.45;
+    }
+
+    /* Below-the-Fold Sections: Pricing, How It Works, Trust & Authority, FAQs, Legal Footer */
+    .content-sections {
+      margin-top: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 38px;
+    }
+
+    .section-block {
+      background: linear-gradient(180deg, rgba(22, 26, 34, 0.84) 0%, rgba(17, 20, 27, 0.88) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      margin: 0 0 10px;
+      font-size: clamp(1.38rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .section-lead {
+      margin: 0 0 24px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      max-width: 780px;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      background: rgba(15, 18, 24, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(23, 32, 51, 0.92) 0%, rgba(17, 21, 30, 0.94) 100%);
+      border: 1.5px solid rgba(59, 130, 246, 0.72);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.22);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -11px;
+      right: 18px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .price-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .price-amount {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      line-height: 1;
+    }
+    .price-amount span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-math {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #34d399;
+      margin: -4px 0 0;
+    }
+
+    .price-features {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .price-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .price-btn.secondary {
+      background: #242933;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .price-btn.primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.36);
+    }
+    .price-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    /* How It Works */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .how-card {
+      background: rgba(15, 18, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 20px;
+    }
+    .how-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #242933;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .how-card h3 {
+      margin: 10px 0 8px;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+    .how-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: rgba(15, 18, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .faq-item summary {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: #60a5fa;
+      font-weight: 600;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-body {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+    .trades-ordered-list {
+      margin: 10px 0 0;
+      padding-left: 22px;
+      columns: 2;
+      column-gap: 28px;
+    }
+    .trades-ordered-list li {
+      margin-bottom: 5px;
+      break-inside: avoid;
+    }
+
+    /* Full Legal Footer */
+    .site-footer {
+      margin-top: 40px;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(12, 14, 18, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1.65;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Full-Screen Mobile Takeover Paywall Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(7, 9, 12, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 960px;
+      max-height: 94vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #171b24 0%, #101319 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 26px 24px 28px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      margin: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .modal-close {
+      background: #242933;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .logo-loss-alert {
+      display: none;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fef3c7;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+    .logo-loss-alert.show { display: block; }
+
+    /* Responsive Breakpoints — Mobile Stacked Live Preview Directly Below Form Inputs */
+    @media (max-width: 1040px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "builder"
+          "preview"
+          "cta";
+        gap: 18px;
+      }
+      .preview-column {
+        position: static;
+      }
+      .pricing-grid,
+      .how-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 12px 12px 48px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .safeguard-inputs { grid-template-columns: 1fr; }
+      .section-block { padding: 24px 16px; }
+      .document-sheet {
+        padding: 24px 18px 26px;
+        min-height: 760px;
+      }
+      .doc-header { flex-direction: column; gap: 12px; }
+      .doc-parties-grid,
+      .doc-signatures { grid-template-columns: 1fr; gap: 12px; }
+      .export-grid { grid-template-columns: 1fr; }
+      .trades-ordered-list { columns: 1; }
+      .modal-overlay { padding: 0; align-items: stretch; }
+      .modal-sheet {
+        max-height: 100vh;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+        padding: 20px 16px 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated 3D Three.js Matte Carbon Wave Mesh + Vector Contour Layer -->
+  <canvas id="bg-three-canvas" aria-hidden="true"></canvas>
+  <div class="bg-wave-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Bar: Top-Left Uber-Style Brand Logo + 1-2 Sentence Explanation -->
+    <header class="site-header">
+      <div class="brand-block">
+        <a href="https://buildwaivers.com/" class="brand-logo" aria-label="Build Waivers Home">
+          <span class="brand-wordmark-wrap">
+            <span class="brand-wordmark">Build Waivers</span>
+          </span>
+        </a>
+        <p class="site-explanation">
+          Generate clean, job-site-ready trade agreements, change orders, and pre-existing damage waivers right from your phone in under 60 seconds. Protect every high-value job from unpaid extras and false damage claims without expensive contractor software.
+        </p>
+      </div>
+      <div class="header-meta">
+        <div id="tierStatusPill" class="tier-status-pill" aria-live="polite">
+          <span>&#10003;</span>
+          <span id="tierStatusText">Unlocked</span>
+        </div>
+        <div class="ssl-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <span>Secure 256-bit SSL Encryption</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stripe Payment Verification Banner -->
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+      <span id="statusBannerMsg"></span>
+      <button type="button" id="closeBannerBtn" aria-label="Dismiss notification">&times;</button>
+    </div>
+
+    <!-- Main Workspace (No top 1-2-3 step boxes, no mobile tab switcher) -->
+    <main class="workspace-grid" id="workspaceGrid">
+
+      <!-- FORM INPUTS & SIGNATURES -->
+      <section class="builder-column" aria-label="Contract Builder Form">
+
+        <!-- Card 1: Template Selector -->
+        <div class="input-card">
+          <div class="card-head">
+            <h2 class="card-title">1. Select Legal Form or Waiver</h2>
+            <span class="card-hint">8 Core Trade Forms</span>
+          </div>
+          <div class="template-select-wrap">
+            <div class="float-field">
+              <label for="templateSelect">Document Template</label>
+              <select id="templateSelect">
+                <option value="liability">Liability &amp; Pre-Existing Damage Waiver</option>
+                <option value="change_order">Scope Change Order Form</option>
+                <option value="general_service" selected>General Service &amp; Trade Agreement</option>
+                <option value="lien_release">Mechanic’s Lien Release &amp; Payment Waiver</option>
+                <option value="emergency">Emergency Service Work Order &amp; Authorization</option>
+                <option value="indemnity">Subcontractor Hold Harmless &amp; Indemnity Agreement</option>
+                <option value="vehicle_repair">Vehicle &amp; Heavy Equipment Repair Authorization</option>
+                <option value="landscaping">Property Maintenance &amp; Landscaping Seasonal Agreement</option>
+              </select>
+            </div>
+            <p id="templateDesc" class="template-desc"></p>
+          </div>
+        </div>
+
+        <!-- Card 2: Contractor & Brand Identity (Logo Tease Included) -->
+        <div class="input-card">
+          <div class="card-head">
+            <h2 class="card-title">2. Contractor Details &amp; Logo</h2>
+            <span class="card-hint">Blank fields stay hidden</span>
+          </div>
+          <div class="field-grid">
+            <div class="float-field field-full">
+              <label for="contractorName">Company / Contractor Name</label>
+              <input type="text" id="contractorName" placeholder="e.g., Summit Mechanical &amp; Trade LLC" />
+            </div>
+            <div class="float-field">
+              <label for="contractorPhone">Contractor Phone</label>
+              <input type="tel" id="contractorPhone" placeholder="(651) 555-0194" />
+            </div>
+            <div class="float-field">
+              <label for="contractorEmail">Contractor Email</label>
+              <input type="email" id="contractorEmail" placeholder="office@yourcompany.com" />
+            </div>
+            <div class="float-field">
+              <label for="contractorAddress">Business Address</label>
+              <input type="text" id="contractorAddress" placeholder="City, State or Street Address" />
+            </div>
+            <div class="float-field">
+              <label for="contractorLicense">License # / Tax ID</label>
+              <input type="text" id="contractorLicense" placeholder="Optional license or EIN" />
+            </div>
+            <div class="field-full">
+              <div class="logo-upload-row">
+                <label for="logoInput" class="logo-drop-btn">
+                  <span>&#8679; Upload Company Logo (Live Preview)</span>
+                </label>
+                <input type="file" id="logoInput" accept="image/*" hidden />
+                <div id="logoThumbWrap" class="logo-thumb-wrap">
+                  <img id="logoThumbImg" alt="Uploaded company logo preview" />
+                  <button type="button" id="removeLogoBtn" class="btn-ghost-sm">Remove</button>
+                </div>
+              </div>
+              <p class="pro-tease-note">Preview your logo live on fine cardstock immediately. Pro members keep custom branding and auto-saved profiles on every export.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Client & Job Site Information -->
+        <div class="input-card">
+          <div class="card-head">
+            <h2 class="card-title">3. Client &amp; Job Site Information</h2>
+            <span class="card-hint">Updates live</span>
+          </div>
+          <div class="field-grid">
+            <div class="float-field field-full">
+              <label for="clientName">Client / Customer Name</label>
+              <input type="text" id="clientName" placeholder="Full Name or Property Owner" />
+            </div>
+            <div class="float-field">
+              <label for="clientPhone">Client Phone</label>
+              <input type="tel" id="clientPhone" placeholder="(651) 555-0142" />
+            </div>
+            <div class="float-field">
+              <label for="clientEmail">Client Email</label>
+              <input type="email" id="clientEmail" placeholder="client@email.com" />
+            </div>
+            <div class="float-field field-full">
+              <label for="jobAddress">Job Site Address</label>
+              <input type="text" id="jobAddress" placeholder="1234 Main Street, Saint Paul, MN" />
+            </div>
+            <div class="float-field">
+              <label for="docDate">Agreement Date</label>
+              <input type="date" id="docDate" />
+            </div>
+            <div class="float-field">
+              <label for="docNumber">Document / Job #</label>
+              <input type="text" id="docNumber" placeholder="e.g., BW-2026-104" />
+            </div>
+            <div class="float-field field-full">
+              <label for="jobTotal">Estimated Total / Contract Price ($)</label>
+              <input type="text" id="jobTotal" inputmode="decimal" placeholder="e.g., 4,250.00" />
+            </div>
+            <div class="float-field field-full">
+              <label for="scopeText">Scope of Work &amp; Job Details</label>
+              <textarea id="scopeText" placeholder="Describe labor, materials, pre-existing defects, or change order details..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: One-Tap Standard Legal Safeguards (Dynamic Custom Value Inputs) -->
+        <div class="input-card">
+          <div class="card-head">
+            <h2 class="card-title">4. Legal Safeguards &amp; Optional Clauses</h2>
+            <span class="card-hint">Custom values &amp; auto re-numbering</span>
+          </div>
+          <div class="safeguard-list">
+
+            <div class="safeguard-item" data-sg="lateFee">
+              <label class="toggle-row">
+                <div class="toggle-meta">
+                  <span class="toggle-title">Late Payment Fee / Penalty</span>
+                  <span class="toggle-sub">Set your own monthly % on overdue balances</span>
+                </div>
+                <span class="switch"><input type="checkbox" id="sg_lateFee" /><span class="slider"></span></span>
+              </label>
+              <div class="safeguard-inputs single-col">
+                <div class="float-field">
+                  <label for="val_lateFee">Monthly Late Fee (%)</label>
+                  <input type="text" id="val_lateFee" inputmode="decimal" placeholder="e.g., 1.5" />
+                </div>
+              </div>
+            </div>
+
+            <div class="safeguard-item" data-sg="deposit">
+              <label class="toggle-row">
+                <div class="toggle-meta">
+                  <span class="toggle-title">Upfront Deposit Requirement</span>
+                  <span class="toggle-sub">Set your required % upfront before work begins</span>
+                </div>
+                <span class="switch"><input type="checkbox" id="sg_deposit" /><span class="slider"></span></span>
+              </label>
+              <div class="safeguard-inputs single-col">
+                <div class="float-field">
+                  <label for="val_deposit">Upfront Deposit (%)</label>
+                  <input type="text" id="val_deposit" inputmode="decimal" placeholder="e.g., 50" />
+                </div>
+              </div>
+            </div>
+
+            <div class="safeguard-item" data-sg="scopeCreep">
+              <label class="toggle-row">
+                <div class="toggle-meta">
+                  <span class="toggle-title">Scope Creep Protection</span>
+                  <span class="toggle-sub">Extra work &amp; revisions billed at your hourly rate</span>
+                </div>
+                <span class="switch"><input type="checkbox" id="sg_scopeCreep" /><span class="slider"></span></span>
+              </label>
+              <div class="safeguard-inputs single-col">
+                <div class="float-field">
+                  <label for="val_scopeCreep">Additional Labor Rate ($/hr)</label>
+                  <input type="text" id="val_scopeCreep" inputmode="decimal" placeholder="e.g., 125" />
+                </div>
+              </div>
+            </div>
+
+            <div class="safeguard-item" data-sg="ipOwnership">
+              <label class="toggle-row">
+                <div class="toggle-meta">
+                  <span class="toggle-title">IP &amp; Work-Product Ownership Clause</span>
+                  <span class="toggle-sub">Rights remain with contractor until paid in full</span>
+                </div>
+                <span class="switch"><input type="checkbox" id="sg_ipOwnership" /><span class="slider"></span></span>
+              </label>
+            </div>
+
+            <div class="safeguard-item" data-sg="warranty">
+              <label class="toggle-row">
+                <div class="toggle-meta">
+                  <span class="toggle-title">Workmanship Warranty Terms</span>
+                  <span class="toggle-sub">Specify your warranty duration &amp; exclusions</span>
+                </div>
+                <span class="switch"><input type="checkbox" id="sg_warranty" /><span class="slider"></span></span>
+              </label>
+              <div class="safeguard-inputs">
+                <div class="float-field">
+                  <label for="val_warrantyNum">Warranty Duration</label>
+                  <input type="text" id="val_warrantyNum" inputmode="numeric" placeholder="e.g., 12" />
+                </div>
+                <div class="float-field">
+                  <label for="val_warrantyUnit">Time Unit</label>
+                  <select id="val_warrantyUnit">
+                    <option value="days">Days</option>
+                    <option value="months" selected>Months</option>
+                    <option value="years">Years</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="safeguard-item" data-sg="cancellation">
+              <label class="toggle-row">
+                <div class="toggle-meta">
+                  <span class="toggle-title">Cancellation &amp; Restocking Clause</span>
+                  <span class="toggle-sub">Set notice hours and cancellation fee %</span>
+                </div>
+                <span class="switch"><input type="checkbox" id="sg_cancellation" /><span class="slider"></span></span>
+              </label>
+              <div class="safeguard-inputs">
+                <div class="float-field">
+                  <label for="val_cancelHours">Notice Window (Hours)</label>
+                  <input type="text" id="val_cancelHours" inputmode="numeric" placeholder="e.g., 48" />
+                </div>
+                <div class="float-field">
+                  <label for="val_cancelFee">Cancellation Fee (%)</label>
+                  <input type="text" id="val_cancelFee" inputmode="decimal" placeholder="e.g., 20" />
+                </div>
+              </div>
+            </div>
+
+            <div class="safeguard-item" data-sg="timeline">
+              <label class="toggle-row">
+                <div class="toggle-meta">
+                  <span class="toggle-title">Project Timeline &amp; Delay Buffer</span>
+                  <span class="toggle-sub">Set estimated completion window in business days</span>
+                </div>
+                <span class="switch"><input type="checkbox" id="sg_timeline" /><span class="slider"></span></span>
+              </label>
+              <div class="safeguard-inputs single-col">
+                <div class="float-field">
+                  <label for="val_timelineDays">Estimated Completion (Days)</label>
+                  <input type="text" id="val_timelineDays" inputmode="numeric" placeholder="e.g., 5" />
+                </div>
+              </div>
+            </div>
+
+            <div class="safeguard-item" data-sg="storageFee">
+              <label class="toggle-row">
+                <div class="toggle-meta">
+                  <span class="toggle-title">Daily Storage Fee</span>
+                  <span class="toggle-sub">Charge daily storage for uncollected vehicles/equipment</span>
+                </div>
+                <span class="switch"><input type="checkbox" id="sg_storageFee" /><span class="slider"></span></span>
+              </label>
+              <div class="safeguard-inputs">
+                <div class="float-field">
+                  <label for="val_storageRate">Daily Rate ($/day)</label>
+                  <input type="text" id="val_storageRate" inputmode="decimal" placeholder="e.g., 45" />
+                </div>
+                <div class="float-field">
+                  <label for="val_storageGrace">Grace Period (Days)</label>
+                  <input type="text" id="val_storageGrace" inputmode="numeric" placeholder="e.g., 3" />
+                </div>
+              </div>
+            </div>
+
+            <div class="safeguard-item" data-sg="materialFluctuation">
+              <label class="toggle-row">
+                <div class="toggle-meta">
+                  <span class="toggle-title">Material Price Fluctuation Clause</span>
+                  <span class="toggle-sub">Adjust pricing if supplier costs rise above your %</span>
+                </div>
+                <span class="switch"><input type="checkbox" id="sg_materialFluctuation" /><span class="slider"></span></span>
+              </label>
+              <div class="safeguard-inputs single-col">
+                <div class="float-field">
+                  <label for="val_materialPct">Escalation Threshold (%)</label>
+                  <input type="text" id="val_materialPct" inputmode="decimal" placeholder="e.g., 10" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Card 5: Interactive E-Signature Engine -->
+        <div class="input-card">
+          <div class="card-head">
+            <h2 class="card-title">5. Signatures &amp; E-Sign Pad</h2>
+            <span class="card-hint">Draw, Type, or Print Line</span>
+          </div>
+          <div class="sig-block">
+            <!-- Contractor Signature -->
+            <div class="toggle-title">Contractor Signature</div>
+            <div class="sig-mode-tabs" data-party="contractor">
+              <button type="button" class="sig-mode-btn active" data-mode="draw">Draw E-Sign</button>
+              <button type="button" class="sig-mode-btn" data-mode="type">Type-to-Sign</button>
+              <button type="button" class="sig-mode-btn" data-mode="physical">Physical Line</button>
+            </div>
+
+            <div id="contractorDrawWrap" class="sig-canvas-shell">
+              <canvas id="contractorCanvas" class="sig-canvas" width="520" height="140"></canvas>
+              <div class="sig-canvas-bar">
+                <span>Sign with finger, stylus, or mouse</span>
+                <button type="button" class="sig-clear-btn" data-clear="contractor">Clear</button>
+              </div>
+            </div>
+            <div id="contractorTypeWrap" class="float-field" style="display:none;">
+              <label for="contractorTypedSig">Contractor Full Name (Cursive)</label>
+              <input type="text" id="contractorTypedSig" placeholder="Type your full name" />
+            </div>
+
+            <div class="sig-divider"></div>
+
+            <!-- Toggleable Customer Signature E-Pad -->
+            <label class="toggle-row">
+              <div class="toggle-meta">
+                <span class="toggle-title">Customer Signature E-Pad</span>
+                <span class="toggle-sub">Toggle OFF if client is not on-site (renders physical/fillable signature line)</span>
+              </div>
+              <span class="switch"><input type="checkbox" id="toggleCustomerEpad" checked /><span class="slider"></span></span>
+            </label>
+
+            <div id="customerSigPanel" class="sig-block">
+              <div class="sig-mode-tabs" data-party="client">
+                <button type="button" class="sig-mode-btn active" data-mode="draw">Draw E-Sign</button>
+                <button type="button" class="sig-mode-btn" data-mode="type">Type-to-Sign</button>
+                <button type="button" class="sig-mode-btn" data-mode="physical">Physical Line</button>
+              </div>
+              <div id="clientDrawWrap" class="sig-canvas-shell">
+                <canvas id="clientCanvas" class="sig-canvas" width="520" height="140"></canvas>
+                <div class="sig-canvas-bar">
+                  <span>Customer signs directly on screen</span>
+                  <button type="button" class="sig-clear-btn" data-clear="client">Clear</button>
+                </div>
+              </div>
+              <div id="clientTypeWrap" class="float-field" style="display:none;">
+                <label for="clientTypedSig">Customer Full Name (Cursive)</label>
+                <input type="text" id="clientTypedSig" placeholder="Type customer full name" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- LIVE FINE CARDSTOCK PREVIEW (Side-by-side on Desktop; Stacked Directly Underneath Inputs on Mobile) -->
+      <section class="preview-column" aria-label="Live Document Preview">
+        <div class="preview-toolbar">
+          <span class="live-dot">Live Fine Cardstock Preview</span>
+          <span>US Letter (8.5&quot; &times; 11&quot;) Print Ready</span>
+        </div>
+
+        <div class="paper-stage">
+          <article id="documentSheet" class="document-sheet" aria-live="polite">
+            <div class="watermark-layer" aria-hidden="true"></div>
+            <div id="docContent" class="doc-content"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- GENERATE / PAYWALL CTA & POST-PAYMENT EXPORT PANEL -->
+      <section class="cta-column" aria-label="Generate and Export Document">
+        <div class="cta-card">
+          <div class="locked-cta-wrap">
+            <button type="button" id="generateDocBtn" class="btn-primary-generate">
+              Generate Document &amp; Unlock Clean Export
+            </button>
+          </div>
+
+          <div class="unlocked-export-wrap">
+            <div class="export-grid">
+              <button type="button" id="exportPdfBtn" class="btn-export pdf">Download US Letter PDF</button>
+              <button type="button" id="exportWordBtn" class="btn-export word">Download MS Word (.doc)</button>
+              <button type="button" id="exportPngBtn" class="btn-export png">Download PNG Image</button>
+              <button type="button" id="shareFileBtn" class="btn-export share">Share File (SMS / Email)</button>
+            </div>
+            <div id="singleResetRow" class="single-reset-row">
+              <span>Single Export active (custom logo omitted). Ready for a new job?</span>
+              <button type="button" id="resetSingleBtn" class="btn-ghost-sm">Start New Form</button>
+            </div>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-caption">
+              <span>&#128274; Payments processed securely by Stripe &bull; Instant watermark removal</span>
+            </div>
+            <!-- Top 5 U.S. Stripe Payment Methods Only -->
+            <div class="payment-badges" aria-label="Accepted payment methods">
+              <span class="pay-badge stripe">stripe</span>
+              <span class="pay-badge cards">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+                Credit / Debit Cards
+              </span>
+              <span class="pay-badge apple">Apple Pay</span>
+              <span class="pay-badge google">Google Pay</span>
+              <span class="pay-badge cashapp">$ Cash App Pay</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Below-the-Fold SEO, Transparent Pricing, Trust & Authority, and Verbatim FAQs -->
+    <div class="content-sections">
+
+      <!-- Transparent Pricing Section -->
+      <section class="section-block" id="pricing">
+        <div class="section-eyebrow">Transparent Pricing</div>
+        <h2 class="section-heading">Protect a $5,000+ Job for Less Than Lunch</h2>
+        <p class="section-lead">One unpaid change order costs $1,500+. Choose a single print-ready export or upgrade to Pro Operator to keep your company logo and auto-saved business profile on unlimited documents.</p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3 class="price-name">Single Professional Export</h3>
+            <div class="price-amount">$8.99 <span>one-time</span></div>
+            <ul class="price-features">
+              <li>&#10003; Standard PDF (Logo removed), MS Word &amp; PNG</li>
+              <li>&#10003; Watermark removed instantly after Stripe checkout</li>
+              <li>&#10003; All 8 trade forms &amp; custom legal safeguards</li>
+              <li>&#10003; Built-in signature lines &amp; e-sign audit trail</li>
+            </ul>
+            <a href="https://buy.stripe.com/cNi3cwcXv8Q7cGx8VTeEo00" class="price-btn secondary js-stripe-link" data-tier="single">Get Single Export ($8.99)</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="price-badge">Most Popular</span>
+            <h3 class="price-name">Pro Operator Monthly</h3>
+            <div class="price-amount">$14.99 <span>/ month</span></div>
+            <p class="price-math">Pays for itself in 2 jobs</p>
+            <ul class="price-features">
+              <li>&#10003; Premium PDF (Keep your Custom Logo &amp; Auto-Save Profile)</li>
+              <li>&#10003; Unlimited PDF, MS Word &amp; PNG exports</li>
+              <li>&#10003; Automatic phone local-storage profile reuse</li>
+              <li>&#10003; Full e-signature pad + digitally signable exports</li>
+            </ul>
+            <a href="https://buy.stripe.com/4gMdRa9Lj7M3dKBegdeEo02" class="price-btn primary js-stripe-link" data-tier="pro_monthly">Upgrade to Pro Monthly ($14.99)</a>
+          </div>
+
+          <div class="price-card">
+            <span class="price-badge" style="background:#059669;">Save 45%</span>
+            <h3 class="price-name">Pro Operator Annual</h3>
+            <div class="price-amount">$99 <span>/ year</span></div>
+            <p class="price-math">Just $8.25/mo — best value for active pros</p>
+            <ul class="price-features">
+              <li>&#10003; Everything in Pro Operator Monthly</li>
+              <li>&#10003; Keep Custom Logo &amp; Auto-Saved Profile all year</li>
+              <li>&#10003; Unlimited contracts, waivers &amp; change orders</li>
+              <li>&#10003; Priority access to new trade templates</li>
+            </ul>
+            <a href="https://buy.stripe.com/6oU6oIf5D1nFfSJ1treEo01" class="price-btn secondary js-stripe-link" data-tier="pro_annual">Go Pro Annual ($99/yr)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Structured How It Works Section -->
+      <section class="section-block" id="how-it-works">
+        <div class="section-eyebrow">How It Works</div>
+        <h2 class="section-heading">Job-Site Contracts Without Clunky Field Software</h2>
+        <div class="how-grid">
+          <div class="how-card">
+            <span class="how-num">1</span>
+            <h3>Pick Your Trade Framework</h3>
+            <p>Choose from 8 specialized templates including general service agreements, scope change orders, HVAC liability waivers, mechanic repair authorizations, and lien releases.</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">2</span>
+            <h3>Toggle Custom Safeguards Live</h3>
+            <p>Turn on your own late fees, deposit percentages, hourly scope-creep rates, warranties, or storage fees. Blank fields vanish automatically and clauses re-number cleanly.</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">3</span>
+            <h3>Sign, Unlock &amp; Send Immediately</h3>
+            <p>Collect an on-site touchscreen signature or leave a clean physical/digital signature line, complete quick Stripe checkout, and export as US Letter PDF, MS Word, or PNG.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- The "Trust & Authority" Block (Exact Verbatim Copy) -->
+      <section class="section-block" id="trust-authority">
+        <div class="section-eyebrow">Trust &amp; Authority</div>
+        <h2 class="section-heading">Built to Protect the Trades.</h2>
+        <p class="section-lead" style="margin-bottom:0;">
+          Built to Protect the Trades. As contractors, one unpaid change order or false property damage claim can wipe out weeks of profit. BuildWaivers is a self-service software and template generator designed to help active tradespeople, mechanics, and mobile service pros look professional and protect their margins. Stop risking high-value jobs on unreadable templates. Generate a polished, professional agreement in seconds.
+        </p>
+      </section>
+
+      <!-- Frequently Asked Questions (Exact Verbatim Copy + 18 Trades Descending) -->
+      <section class="section-block" id="faq">
+        <div class="section-eyebrow">Frequently Asked Questions</div>
+        <h2 class="section-heading">Answers for Contractors &amp; Field Service Pros</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do I need a monthly subscription to use this?</summary>
+            <div class="faq-body">
+              No. While we offer a Pro Operator Monthly plan for active tradespeople, casual users can generate a single export for a flat $8.99. It’s a negligible business expense to protect a high-value job.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why shouldn't I just use a standard basic template?</summary>
+            <div class="faq-body">
+              A generic template often lacks critical job-site protections like pre-existing damage waivers or scope creep protection. One unpaid change order costs $1,500+. Protect this job instantly for just $8.99 instead of risking your margins.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What types of trades use BuildWaivers?</summary>
+            <div class="faq-body">
+              Our contractor contract generator is built for field service pros, contractors, and mechanics across 18 major trades (listed from most common to least common by U.S. workforce size):
+              <ol class="trades-ordered-list">
+                <li>General Maintenance &amp; Repair (Handymen)</li>
+                <li>Landscaping &amp; Grounds Maintenance</li>
+                <li>Carpentry &amp; Remodeling</li>
+                <li>Automotive Mechanics &amp; Service</li>
+                <li>Electrical</li>
+                <li>Heavy Equipment Operation</li>
+                <li>Plumbing &amp; Pipefitting</li>
+                <li>HVAC &amp; Refrigeration</li>
+                <li>Welding &amp; Metal Fabrication</li>
+                <li>Painting (Interior &amp; Exterior)</li>
+                <li>Diesel &amp; Fleet Mechanics</li>
+                <li>Masonry &amp; Concrete</li>
+                <li>Heavy Vehicle &amp; Mobile Equipment Repair</li>
+                <li>Auto Body &amp; Glass Repair</li>
+                <li>Roofing</li>
+                <li>Sheet Metal Work</li>
+                <li>Drywall &amp; Ceiling Installation</li>
+                <li>Flooring, Tile &amp; Stone Installation</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are these documents legally binding?</summary>
+            <div class="faq-body">
+              BuildWaivers provides self-service software and template generator software; we are not a law firm and do not provide legal advice. While our templates include standard business protections (like late payment fees and IP retention clauses), no software can guarantee court enforceability. If you require legal advice or guaranteed enforceability for your specific state, you must consult a licensed attorney.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I get a refund if I need one?</summary>
+            <div class="faq-body">
+              Refunds are fast and self-serve. You can request a refund directly through the Stripe payment receipt emailed to you immediately after your purchase. Simply open the receipt and follow the link to manage your order.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Full Legal Footer -->
+    <footer class="site-footer">
+      <div class="footer-links">
+        <button type="button" data-legal="terms">Terms of Service</button>
+        <button type="button" data-legal="privacy">Privacy Policy</button>
+        <button type="button" data-legal="disclaimer">Non-Legal Advice Disclaimer</button>
+      </div>
+      <p>
+        <strong>Non-Legal Advice &amp; State-Law Boilerplate Notice:</strong> BuildWaivers.com is a self-service document formatting and template generator software platform. BuildWaivers is NOT a law firm, does not provide legal advice, does not create an attorney-client relationship, and makes no guarantee regarding court enforceability or compliance with specific state, county, or municipal contractor licensing and lien statutes. Laws governing mechanic’s liens, indemnity clauses, late fees, and home improvement contracts vary substantially by jurisdiction. Always consult a licensed attorney in your state before relying on any written template.
+      </p>
+      <p>&copy; <span id="footerYear"></span> BuildWaivers.com. All rights reserved. Payments processed securely via Stripe.</p>
+    </footer>
+  </div>
+
+  <!-- Full-Screen Mobile Takeover Paywall Modal -->
+  <div id="paywallModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <div class="section-eyebrow">Unlock Clean Print-Ready Export</div>
+          <h2 id="paywallTitle" class="section-heading" style="margin-bottom:6px;">Remove Watermark &amp; Download Now</h2>
+          <p class="section-lead" style="margin-bottom:0;font-size:0.9rem;">
+            Your draft is automatically saved in your browser so you can export PDF, MS Word, and PNG immediately after Stripe checkout.
+          </p>
+        </div>
+        <button type="button" id="closePaywallBtn" class="modal-close" aria-label="Close paywall">&times;</button>
+      </div>
+
+      <div id="logoLossAlert" class="logo-loss-alert">
+        <strong>Your Custom Logo is Live on Your Preview:</strong> Choosing the $8.99 Single Export removes your custom company logo. Upgrade to <strong>Pro Operator ($14.99/mo or $99/yr)</strong> to keep your branded logo and auto-save your profile for future jobs.
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3 class="price-name">Single Export</h3>
+          <div class="price-amount">$8.99 <span>one-time</span></div>
+          <ul class="price-features">
+            <li>&#10003; Standard PDF Generation (Custom Logo Removed)</li>
+            <li>&#10003; Clean US Letter PDF, MS Word &amp; PNG</li>
+            <li>&#10003; Instant watermark removal</li>
+          </ul>
+          <a href="https://buy.stripe.com/cNi3cwcXv8Q7cGx8VTeEo00" class="price-btn secondary js-stripe-link" data-tier="single">Continue with $8.99 Single Export</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="price-badge">Keep Your Logo</span>
+          <h3 class="price-name">Pro Operator Monthly</h3>
+          <div class="price-amount">$14.99 <span>/ mo</span></div>
+          <p class="price-math">Pays for itself in 2 jobs</p>
+          <ul class="price-features">
+            <li>&#10003; Premium PDF (Keep your Custom Logo &amp; Auto-Save Profile)</li>
+            <li>&#10003; Unlimited PDF, MS Word &amp; PNG exports</li>
+            <li>&#10003; Cancel anytime via Stripe</li>
+          </ul>
+          <a href="https://buy.stripe.com/4gMdRa9Lj7M3dKBegdeEo02" class="price-btn primary js-stripe-link" data-tier="pro_monthly">Unlock Pro Monthly ($14.99/mo)</a>
+        </div>
+
+        <div class="price-card">
+          <span class="price-badge" style="background:#059669;">Best Cash-Flow Value</span>
+          <h3 class="price-name">Pro Operator Annual</h3>
+          <div class="price-amount">$99 <span>/ yr</span></div>
+          <p class="price-math">Save 45% vs. monthly billing</p>
+          <ul class="price-features">
+            <li>&#10003; Premium PDF (Keep your Custom Logo &amp; Auto-Save Profile)</li>
+            <li>&#10003; Unlimited documents all year long</li>
+            <li>&#10003; All 8 trade forms &amp; e-sign exports</li>
+          </ul>
+          <a href="https://buy.stripe.com/6oU6oIf5D1nFfSJ1treEo01" class="price-btn secondary js-stripe-link" data-tier="pro_annual">Unlock Pro Annual ($99/yr)</a>
+        </div>
+      </div>
+
+      <div class="trust-strip" style="margin-top:20px;">
+        <div class="trust-caption">&#128274; Secure 256-bit SSL Encryption &bull; Payments processed securely by Stripe</div>
+        <div class="payment-badges">
+          <span class="pay-badge stripe">stripe</span>
+          <span class="pay-badge cards">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            Credit / Debit Cards
+          </span>
+          <span class="pay-badge apple">Apple Pay</span>
+          <span class="pay-badge google">Google Pay</span>
+          <span class="pay-badge cashapp">$ Cash App Pay</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Policy Modal (Terms / Privacy / Disclaimer) -->
+  <div id="legalModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-sheet" style="max-width:680px;">
+      <div class="modal-top">
+        <h2 id="legalModalTitle" class="section-heading" style="margin:0;">Legal Notice</h2>
+        <button type="button" id="closeLegalBtn" class="modal-close" aria-label="Close legal notice">&times;</button>
+      </div>
+      <div id="legalModalBody" style="color:#cbd5e1;font-size:0.92rem;line-height:1.65;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. ACTIVE 3D THREE.JS MATTE CARBON WAVE MESH + VECTOR CONTOURS
+         Unmistakably alive, 3D depth with scroll-linked parallax,
+         non-blocking pointer layer, capped DPR, pauses when tab hidden.
+      ===================================================================== */
+      let threeInitialized = false;
+
+      function initThreeBackground() {
+        if (threeInitialized) return;
+        const canvas = document.getElementById('bg-three-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+        threeInitialized = true;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: 'default'
+          });
+        } catch (e) {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0b0d10, 0.036);
+
+        const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 120);
+        camera.position.set(0, 4.2, 13.5);
+        camera.lookAt(0, -0.5, 0);
+
+        const maxDpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        renderer.setPixelRatio(maxDpr);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // Architectural lighting to sculpt 3D matte-carbon wave crests & shadows
+        scene.add(new THREE.AmbientLight(0x3a4354, 1.25));
+
+        const keyLight = new THREE.DirectionalLight(0x94a3b8, 1.35);
+        keyLight.position.set(-9, 12, 9);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x3b82f6, 0.42);
+        rimLight.position.set(11, 5, -6);
+        scene.add(rimLight);
+
+        const fillLight = new THREE.PointLight(0x64748b, 1.1, 38);
+        fillLight.position.set(0, 6, 8);
+        scene.add(fillLight);
+
+        // 1) Animated 3D Matte Carbon Undulating Wave Mesh
+        const segX = 64;
+        const segY = 42;
+        const waveGeo = new THREE.PlaneGeometry(40, 28, segX, segY);
+        const waveBasePos = Float32Array.from(waveGeo.attributes.position.array);
+
+        const waveMat = new THREE.MeshStandardMaterial({
+          color: 0x1a1f28,
+          roughness: 0.72,
+          metalness: 0.24,
+          flatShading: true,
+          side: THREE.DoubleSide
+        });
+        const waveMesh = new THREE.Mesh(waveGeo, waveMat);
+        waveMesh.rotation.x = -Math.PI * 0.36;
+        waveMesh.rotation.z = -0.18;
+        waveMesh.position.set(0, -1.6, -2.8);
+        scene.add(waveMesh);
+
+        // 2) Crisp Layered Architectural Wireframe Contour Grid Riding Over the Mesh
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: 0x475569,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.16
+        });
+        const wireMesh = new THREE.Mesh(waveGeo, wireMat);
+        wireMesh.rotation.copy(waveMesh.rotation);
+        wireMesh.position.set(0, -1.56, -2.74);
+        scene.add(wireMesh);
+
+        // 3) 45-Degree Angled Matte Carbon Geometric Depth Plates
+        const facetGroup = new THREE.Group();
+        const facetPalette = [0x11141a, 0x16191f, 0x1c2027, 0x242933];
+        for (let i = 0; i < 5; i++) {
+          const fGeo = new THREE.PlaneGeometry(24, 3.4);
+          const fMat = new THREE.MeshStandardMaterial({
+            color: facetPalette[i % facetPalette.length],
+            roughness: 0.88,
+            metalness: 0.15,
+            transparent: true,
+            opacity: 0.42
+          });
+          const fMesh = new THREE.Mesh(fGeo, fMat);
+          fMesh.position.set((i - 2) * 4.4, 2.5 + (i - 2) * 1.1, -9.5 - i * 0.7);
+          fMesh.rotation.z = Math.PI / 4;
+          facetGroup.add(fMesh);
+        }
+        scene.add(facetGroup);
+
+        // 4) Flowing 3D Vector Wave Contour Ribbons (Visible behind translucent cards)
+        const vectorLines = [];
+        const ribbonCount = 9;
+        const ribbonSegs = 80;
+        for (let r = 0; r < ribbonCount; r++) {
+          const positions = new Float32Array((ribbonSegs + 1) * 3);
+          const lGeo = new THREE.BufferGeometry();
+          lGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          const isHighlight = r % 3 === 0;
+          const lMat = new THREE.LineBasicMaterial({
+            color: isHighlight ? 0x64748b : 0x3b4454,
+            transparent: true,
+            opacity: isHighlight ? 0.36 : 0.24
+          });
+          const line = new THREE.Line(lGeo, lMat);
+          line.userData = {
+            baseY: -4.2 + r * 1.28,
+            amp: 0.65 + (r % 3) * 0.26,
+            freq: 0.28 + r * 0.032,
+            speed: 0.55 + (r % 4) * 0.12,
+            phase: r * 0.95,
+            z: 0.4 - r * 0.42
+          };
+          scene.add(line);
+          vectorLines.push(line);
+        }
+
+        // Scroll-linked subtle camera depth parallax
+        let scrollTarget = 0;
+        let scrollCurrent = 0;
+        window.addEventListener('scroll', () => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          scrollTarget = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        }, { passive: true });
+
+        let rafId = null;
+        const startTime = performance.now();
+
+        function animate(now) {
+          if (document.hidden) {
+            rafId = null;
+            return;
+          }
+          const t = (now - startTime) * 0.001;
+
+          // Smooth scroll parallax
+          scrollCurrent += (scrollTarget - scrollCurrent) * 0.06;
+          camera.position.y = 4.2 - scrollCurrent * 2.1;
+          camera.position.z = 13.5 - scrollCurrent * 1.4;
+          camera.lookAt(0, -0.5 - scrollCurrent * 1.2, 0);
+
+          // Animate 3D wave mesh vertices smoothly
+          const posAttr = waveGeo.attributes.position;
+          const arr = posAttr.array;
+          for (let i = 0; i < arr.length; i += 3) {
+            const bx = waveBasePos[i];
+            const by = waveBasePos[i + 1];
+            const z =
+              Math.sin(bx * 0.28 + t * 0.85) * 0.78 +
+              Math.cos(by * 0.34 - t * 0.68) * 0.62 +
+              Math.sin((bx + by) * 0.18 + t * 0.52) * 0.45;
+            arr[i + 2] = z;
+          }
+          posAttr.needsUpdate = true;
+          waveGeo.computeVertexNormals();
+
+          // Animate flowing 3D vector wave ribbons
+          for (let i = 0; i < vectorLines.length; i++) {
+            const line = vectorLines[i];
+            const d = line.userData;
+            const p = line.geometry.attributes.position.array;
+            for (let s = 0; s <= ribbonSegs; s++) {
+              const x = -18 + (36 * s) / ribbonSegs;
+              const y =
+                d.baseY +
+                Math.sin(x * d.freq + t * d.speed + d.phase) * d.amp +
+                Math.cos(x * (d.freq * 0.52) - t * (d.speed * 0.65)) * (d.amp * 0.45);
+              p[s * 3] = x;
+              p[s * 3 + 1] = y;
+              p[s * 3 + 2] = d.z + Math.sin(x * 0.2 + t * 0.5) * 0.45;
+            }
+            line.geometry.attributes.position.needsUpdate = true;
+          }
+
+          facetGroup.position.y = Math.sin(t * 0.32) * 0.35 + scrollCurrent * 1.1;
+          fillLight.position.x = Math.sin(t * 0.38) * 7.5;
+
+          renderer.render(scene, camera);
+          rafId = requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !rafId) {
+            rafId = requestAnimationFrame(animate);
+          }
+        });
+
+        rafId = requestAnimationFrame(animate);
+      }
+
+      /* =====================================================================
+         2. THE 8 CORE TRADE TEMPLATES (NON-LAWYER TEMPLATE FRAMING)
+      ===================================================================== */
+      const TEMPLATES = {
+        general_service: {
+          title: 'General Service & Trade Agreement',
+          category: 'Trade Service Agreement',
+          desc: 'Standard contract covering scope, timeline, payment schedules, default clauses, and warranty terms. (General Contractors, Handymen, Remodelers).',
+          baseClauses: [
+            { title: 'Performance of Services', text: 'Contractor agrees to furnish labor and materials necessary to perform the services described above in a workmanlike manner consistent with standard industry practices.' },
+            { title: 'Access & Site Readiness', text: 'Client agrees to provide reasonable, safe access to the job site, utilities, and work areas during scheduled work hours so Contractor can complete the agreed scope without interruption.' },
+            { title: 'Payment & Final Acceptance', text: 'Payment is due as outlined in this agreement. Any concealed structural, plumbing, electrical, or substrate conditions discovered during work may require a separate written change order.' }
+          ]
+        },
+        change_order: {
+          title: 'Scope Change Order Form',
+          category: 'Written Modification Agreement',
+          desc: 'Written modification agreement for extra labor, material additions, or site delay charges. (All Trades).',
+          baseClauses: [
+            { title: 'Authorized Modification', text: 'This Change Order modifies the original service agreement for the job site listed above by adding or revising the labor, materials, or site conditions detailed in the Scope section.' },
+            { title: 'Cost & Schedule Impact', text: 'Client approves the adjusted pricing stated above and acknowledges that added work, supplier lead times, or site delays may extend the original completion schedule accordingly.' },
+            { title: 'Continuity of Original Terms', text: 'All terms, exclusions, and payment obligations from the original agreement remain in full effect except as explicitly modified in writing by this Change Order.' }
+          ]
+        },
+        liability: {
+          title: 'Liability & Pre-Existing Damage Waiver',
+          category: 'Job-Site Liability Release',
+          desc: 'Waives contractor liability for existing structural, water, electrical, cosmetic, or mechanical defects prior to work. (Electricians, Plumbers, Handymen, Mechanics).',
+          baseClauses: [
+            { title: 'Acknowledgment of Pre-Existing Conditions', text: 'Client acknowledges that pre-existing structural, water, electrical, plumbing, cosmetic, brittle, corroded, or mechanical defects exist at the property or equipment prior to the start of work.' },
+            { title: 'Release of Pre-Existing Liability', text: 'To the fullest extent permitted by applicable law, Client releases and waives claims against Contractor for secondary or incidental damage arising directly from documented pre-existing defects, concealed hazards, or aged materials.' },
+            { title: 'Client Authorization to Proceed', text: 'Client authorizes Contractor to proceed with the requested work with full knowledge of these existing conditions and agrees that corrective repairs to unrelated defects are outside this scope.' }
+          ]
+        },
+        lien_release: {
+          title: 'Mechanic’s Lien Release & Payment Waiver',
+          category: 'Lien Release & Payment Waiver',
+          desc: 'Conditional or unconditional release waiving lien rights upon receipt of payment. (All Trade Subcontractors & Suppliers).',
+          baseClauses: [
+            { title: 'Release of Lien Rights Upon Payment', text: 'Upon actual receipt and clearance of good funds in the amount stated above, Contractor waives and releases mechanic’s lien and payment bond rights strictly for the labor and materials furnished through the date of this document.' },
+            { title: 'Exclusions & Retainage', text: 'This waiver does not cover unpaid retainage, pending written change orders, disputed extras, or future labor and materials supplied after the date signed below.' },
+            { title: 'Bank Clearance Condition', text: 'If payment is made by check or electronic transfer, this release takes effect only after the payment has been paid and cleared by the financial institution on which it is drawn.' }
+          ]
+        },
+        emergency: {
+          title: 'Emergency Service Work Order & Authorization',
+          category: 'Urgent Call-Out Authorization',
+          desc: 'Urgent call-out agreement with pre-authorized diagnostic fees and immediate risk assumption. (Plumbers, HVAC, Electricians).',
+          baseClauses: [
+            { title: 'Urgent Dispatch & Diagnostic Authorization', text: 'Client authorizes immediate emergency dispatch, inspection, stabilization, and diagnostic troubleshooting at the job site listed above and agrees to pay all applicable emergency call-out and diagnostic charges.' },
+            { title: 'Emergency Stabilization & Risk Notice', text: 'Client understands that emergency mitigation (including shut-offs, temporary bypasses, or urgent access cuts) is intended to stop active damage and may require follow-up permanent restoration under a separate estimate.' },
+            { title: 'Immediate Payment Terms', text: 'Emergency service charges are due upon completion of the urgent visit unless otherwise agreed in writing.' }
+          ]
+        },
+        indemnity: {
+          title: 'Subcontractor Hold Harmless & Indemnity Agreement',
+          category: 'Subcontractor Indemnity',
+          desc: 'Protects general contractors and primary trades from third-party liabilities or site injuries caused by sub-crews. (General Contractors & Prime Trades).',
+          baseClauses: [
+            { title: 'Indemnification & Hold Harmless', text: 'To the extent permitted by applicable law, Subcontractor/Indemnitor agrees to defend, indemnify, and hold harmless the Hiring Contractor from claims, damages, losses, and expenses arising out of Subcontractor’s operations, crew actions, or negligence at the job site.' },
+            { title: 'Independent Contractor Status & Safety', text: 'Subcontractor operates as an independent business entity responsible for its own tools, personnel, job-site safety compliance, and applicable insurance coverages.' },
+            { title: 'Third-Party & Property Claims', text: 'Subcontractor assumes responsibility for injuries to its workers or damage to third-party property caused by its crew or equipment during performance of the work.' }
+          ]
+        },
+        vehicle_repair: {
+          title: 'Vehicle & Heavy Equipment Repair Authorization',
+          category: 'Mechanic & Fleet Work Order',
+          desc: 'Work order approving diagnostic estimates, mechanics liens, storage fees, and test-drive liability waivers. (Mechanics, Heavy Equipment Operators).',
+          baseClauses: [
+            { title: 'Repair & Diagnostic Authorization', text: 'Client authorizes Contractor to perform the described diagnostic testing, mechanical repairs, and parts installation on the vehicle or heavy equipment identified in this work order.' },
+            { title: 'Road Test & Operational Testing', text: 'Client grants permission for Contractor and authorized technicians to operate the vehicle or equipment on roadways or job sites solely for inspection, calibration, and post-repair verification.' },
+            { title: 'Possessory Mechanic’s Lien & Unclaimed Units', text: 'Client acknowledges that Contractor retains applicable statutory mechanic’s lien rights to secure payment for completed labor, parts, and approved diagnostic charges until the invoice is paid in full.' }
+          ]
+        },
+        landscaping: {
+          title: 'Property Maintenance & Landscaping Seasonal Agreement',
+          category: 'Seasonal Property Agreement',
+          desc: 'Service agreement outlining recurring maintenance, weather delay exceptions, hidden irrigation/utility damage waivers, and cancellation terms. (Landscapers, Lawn & Snow Maintenance).',
+          baseClauses: [
+            { title: 'Recurring Maintenance Scope', text: 'Contractor agrees to provide the seasonal property, lawn, landscaping, or snow maintenance services described above on the agreed schedule.' },
+            { title: 'Weather & Ground-Condition Exceptions', text: 'Service dates may be shifted due to severe weather, frozen ground, excessive rain, or hazardous operating conditions without constituting a breach of this agreement.' },
+            { title: 'Hidden Irrigation, Pet & Utility Waiver', text: 'Client is responsible for marking invisible pet fences, shallow irrigation lines, low-voltage lighting, and unmarked private lines. Contractor is not responsible for damage to unmarked, buried, or concealed items.' }
+          ]
+        }
+      };
+
+      /* =====================================================================
+         3. APPLICATION STATE & STORAGE KEYS
+      ===================================================================== */
+      const DRAFT_KEY = 'bw_draft_state';
+      const PRO_PROFILE_KEY = 'bw_pro_profile';
+
+      const state = {
+        logoDataUrl: '',
+        sigMode: { contractor: 'draw', client: 'draw' },
+        sigDrawn: { contractor: '', client: '' },
+        auditId: 'BW-SIG-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
+        auditTimestamp: ''
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      const FIELD_IDS = [
+        'templateSelect', 'contractorName', 'contractorPhone', 'contractorEmail',
+        'contractorAddress', 'contractorLicense', 'clientName', 'clientPhone',
+        'clientEmail', 'jobAddress', 'docDate', 'docNumber', 'jobTotal', 'scopeText',
+        'val_lateFee', 'val_deposit', 'val_scopeCreep', 'val_warrantyNum', 'val_warrantyUnit',
+        'val_cancelHours', 'val_cancelFee', 'val_timelineDays', 'val_storageRate',
+        'val_storageGrace', 'val_materialPct', 'contractorTypedSig', 'clientTypedSig'
+      ];
+
+      const TOGGLE_IDS = [
+        'sg_lateFee', 'sg_deposit', 'sg_scopeCreep', 'sg_ipOwnership', 'sg_warranty',
+        'sg_cancellation', 'sg_timeline', 'sg_storageFee', 'sg_materialFluctuation',
+        'toggleCustomerEpad'
+      ];
+
+      function isPaidUser() {
+        return localStorage.getItem('bw_unlocked') === 'true';
+      }
+
+      function getActiveTier() {
+        return localStorage.getItem('bw_tier') || '';
+      }
+
+      function isProTier() {
+        const tier = getActiveTier();
+        return isPaidUser() && (tier === 'pro_monthly' || tier === 'pro_annual');
+      }
+
+      /* Logo Tease Enforcement:
+         - Pre-payment: Show live logo (Endowment Effect)
+         - Paid Single Export: Hide custom logo (Standard PDF — Custom Logo Removed)
+         - Paid Pro Monthly / Annual: Show custom logo (Keep Custom Logo)
+      */
+      function shouldDisplayLogo() {
+        if (!state.logoDataUrl) return false;
+        if (isPaidUser() && getActiveTier() === 'single') return false;
+        return true;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatCurrency(val) {
+        const cleaned = String(val || '').replace(/[^0-9.]/g, '');
+        if (!cleaned) return '';
+        const num = parseFloat(cleaned);
+        if (isNaN(num)) return val.trim();
+        return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatDateDisplay(isoDate) {
+        if (!isoDate) return '';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+
+      /* =====================================================================
+         4. BUILD STRUCTURED DOCUMENT DATA (OMITS ALL BLANK FIELDS & OFF TOGGLES)
+      ===================================================================== */
+      function buildDocumentModel() {
+        const tplKey = el('templateSelect').value;
+        const tpl = TEMPLATES[tplKey] || TEMPLATES.general_service;
+
+        const val = (id) => (el(id) ? el(id).value.trim() : '');
+        const checked = (id) => !!(el(id) && el(id).checked);
+
+        const contractor = {
+          name: val('contractorName'),
+          phone: val('contractorPhone'),
+          email: val('contractorEmail'),
+          address: val('contractorAddress'),
+          license: val('contractorLicense')
+        };
+
+        const client = {
+          name: val('clientName'),
+          phone: val('clientPhone'),
+          email: val('clientEmail'),
+          jobAddress: val('jobAddress')
+        };
+
+        const clauses = tpl.baseClauses.map((c) => ({ title: c.title, text: c.text }));
+
+        if (checked('sg_deposit')) {
+          const pct = val('val_deposit');
+          clauses.push({
+            title: 'Upfront Deposit Requirement',
+            text: pct
+              ? `An upfront deposit of ${pct}% of the total estimated amount is required prior to scheduling or commencing work, with the remaining balance due upon substantial completion unless otherwise specified.`
+              : 'An agreed upfront deposit is required prior to scheduling or commencing work, with the remaining balance due upon substantial completion.'
+          });
+        }
+
+        if (checked('sg_lateFee')) {
+          const rate = val('val_lateFee');
+          clauses.push({
+            title: 'Late Payment Penalty',
+            text: rate
+              ? `Overdue balances remaining unpaid past the due date shall accrue a late payment fee of ${rate}% per month (or the maximum rate permitted by applicable state law) until paid in full.`
+              : 'Overdue balances remaining unpaid past the due date shall accrue late payment charges as permitted by applicable state law until paid in full.'
+          });
+        }
+
+        if (checked('sg_scopeCreep')) {
+          const hr = val('val_scopeCreep');
+          clauses.push({
+            title: 'Scope Creep & Extra Work Protection',
+            text: hr
+              ? `Any additional labor, revisions, or services requested outside the written Scope of Work require Client authorization and will be billed at $${hr} per hour plus applicable materials.`
+              : 'Any additional labor, revisions, or services requested outside the written Scope of Work require written Client authorization and will be billed at Contractor’s standard hourly rate plus materials.'
+          });
+        }
+
+        if (checked('sg_ipOwnership')) {
+          clauses.push({
+            title: 'Intellectual Property & Work-Product Retention',
+            text: 'All designs, plans, specifications, custom fabrications, deliverables, and intellectual property rights remain the exclusive property of Contractor until all invoices are paid in full.'
+          });
+        }
+
+        if (checked('sg_warranty')) {
+          const num = val('val_warrantyNum');
+          const unit = val('val_warrantyUnit') || 'months';
+          clauses.push({
+            title: 'Limited Workmanship Warranty',
+            text: num
+              ? `Contractor provides a limited workmanship warranty for ${num} ${unit} from completion covering defects in installation labor. Manufacturer warranties apply separately to parts and materials; misuse, neglect, or third-party alterations void coverage.`
+              : 'Contractor provides a limited workmanship warranty covering installation labor; manufacturer warranties apply separately to parts and materials, and damage from misuse or third-party alterations is excluded.'
+          });
+        }
+
+        if (checked('sg_cancellation')) {
+          const hrs = val('val_cancelHours');
+          const fee = val('val_cancelFee');
+          const parts = [];
+          if (hrs) parts.push(`at least ${hrs} hours’ advance written notice`);
+          if (fee) parts.push(`a ${fee}% cancellation and restocking fee`);
+          const detail = parts.length
+            ? `Client must provide ${parts.join(' to avoid ')}.`
+            : 'Client agrees to reimburse Contractor for non-refundable special-order materials and mobilized labor if cancelled prior to completion.';
+          clauses.push({
+            title: 'Cancellation & Restocking Policy',
+            text: `${detail} Custom-ordered or non-returnable materials already purchased remain billable to Client.`
+          });
+        }
+
+        if (checked('sg_timeline')) {
+          const days = val('val_timelineDays');
+          const windowText = days ? `approximately ${days} business days` : 'a reasonable timeframe';
+          clauses.push({
+            title: 'Project Timeline & Delay Exceptions',
+            text: `Estimated completion is ${windowText} from mobilization, subject to adjustment for inclement weather, material backorders, permit inspections, or site access delays beyond Contractor’s control.`
+          });
+        }
+
+        if (checked('sg_storageFee')) {
+          const rate = val('val_storageRate');
+          const grace = val('val_storageGrace');
+          const ratePart = rate ? `$${rate} per day` : 'Contractor’s posted daily storage rate';
+          const gracePart = grace ? `more than ${grace} days` : 'unreasonably';
+          clauses.push({
+            title: 'Equipment & Vehicle Storage Fees',
+            text: `Items, vehicles, or equipment left on Contractor’s premises ${gracePart} after notice of completion or estimate decline may incur a storage fee of ${ratePart}.`
+          });
+        }
+
+        if (checked('sg_materialFluctuation')) {
+          const pct = val('val_materialPct');
+          const threshold = pct ? `more than ${pct}%` : 'significantly';
+          clauses.push({
+            title: 'Material Price Fluctuation',
+            text: `If supplier pricing for required materials increases by ${threshold} between the date of this agreement and purchase, Contractor may pass through the documented cost increase via written notice.`
+          });
+        }
+
+        const contractorSigActive = (state.sigMode.contractor === 'draw' && !!state.sigDrawn.contractor)
+          || (state.sigMode.contractor === 'type' && !!val('contractorTypedSig'));
+
+        const customerEpadOn = checked('toggleCustomerEpad');
+        const clientSigActive = customerEpadOn && (
+          (state.sigMode.client === 'draw' && !!state.sigDrawn.client)
+          || (state.sigMode.client === 'type' && !!val('clientTypedSig'))
+        );
+
+        if ((contractorSigActive || clientSigActive) && !state.auditTimestamp) {
+          state.auditTimestamp = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+        }
+
+        return {
+          tplKey,
+          tpl,
+          contractor,
+          client,
+          docDate: formatDateDisplay(val('docDate')),
+          docNumber: val('docNumber'),
+          jobTotal: formatCurrency(val('jobTotal')),
+          scopeText: val('scopeText'),
+          clauses,
+          customerEpadOn,
+          contractorSigMode: state.sigMode.contractor,
+          contractorSigData: state.sigMode.contractor === 'draw' ? state.sigDrawn.contractor : val('contractorTypedSig'),
+          clientSigMode: customerEpadOn ? state.sigMode.client : 'physical',
+          clientSigData: customerEpadOn
+            ? (state.sigMode.client === 'draw' ? state.sigDrawn.client : val('clientTypedSig'))
+            : '',
+          hasAnyDigitalSig: contractorSigActive || clientSigActive,
+          showLogo: shouldDisplayLogo(),
+          logoDataUrl: state.logoDataUrl
+        };
+      }
+
+      /* =====================================================================
+         5. RENDER LIVE FINE CARDSTOCK PREVIEW (ZERO BLANK FIELDS)
+      ===================================================================== */
+      function renderPreview() {
+        const m = buildDocumentModel();
+        el('templateDesc').textContent = m.tpl.desc;
+
+        const hasContractorInfo = Object.values(m.contractor).some(Boolean);
+        const hasClientInfo = Object.values(m.client).some(Boolean);
+
+        const metaParts = [];
+        if (m.docDate) metaParts.push(`<span>Date: ${escapeHtml(m.docDate)}</span>`);
+        if (m.docNumber) metaParts.push(`<span>Ref #: ${escapeHtml(m.docNumber)}</span>`);
+
+        let partiesHtml = '';
+        if (hasContractorInfo || hasClientInfo) {
+          const gridClass = (hasContractorInfo && hasClientInfo) ? 'doc-parties-grid' : 'doc-parties-grid single-col';
+          partiesHtml = `<div class="${gridClass}">`;
+
+          if (hasContractorInfo) {
+            partiesHtml += `<div class="doc-party-card">
+              <div class="doc-party-label">Contractor / Service Provider</div>
+              ${m.contractor.name ? `<div class="doc-party-name">${escapeHtml(m.contractor.name)}</div>` : ''}
+              ${m.contractor.phone ? `<div class="doc-party-line">Phone: ${escapeHtml(m.contractor.phone)}</div>` : ''}
+              ${m.contractor.email ? `<div class="doc-party-line">Email: ${escapeHtml(m.contractor.email)}</div>` : ''}
+              ${m.contractor.address ? `<div class="doc-party-line">${escapeHtml(m.contractor.address)}</div>` : ''}
+              ${m.contractor.license ? `<div class="doc-party-line">License / Tax ID: ${escapeHtml(m.contractor.license)}</div>` : ''}
+            </div>`;
+          }
+
+          if (hasClientInfo) {
+            partiesHtml += `<div class="doc-party-card">
+              <div class="doc-party-label">Client &amp; Job Site</div>
+              ${m.client.name ? `<div class="doc-party-name">${escapeHtml(m.client.name)}</div>` : ''}
+              ${m.client.phone ? `<div class="doc-party-line">Phone: ${escapeHtml(m.client.phone)}</div>` : ''}
+              ${m.client.email ? `<div class="doc-party-line">Email: ${escapeHtml(m.client.email)}</div>` : ''}
+              ${m.client.jobAddress ? `<div class="doc-party-line"><strong>Job Site:</strong> ${escapeHtml(m.client.jobAddress)}</div>` : ''}
+            </div>`;
+          }
+
+          partiesHtml += `</div>`;
+        }
+
+        let scopeHtml = '';
+        if (m.scopeText || m.jobTotal) {
+          scopeHtml = `<div class="doc-section">
+            <h3 class="doc-section-title">Scope of Work &amp; Project Details</h3>
+            ${m.scopeText ? `<div class="doc-scope-box">${escapeHtml(m.scopeText)}</div>` : ''}
+            ${m.jobTotal ? `<div class="doc-price-bar"><span>Agreed Estimate / Total Price</span><span>${escapeHtml(m.jobTotal)}</span></div>` : ''}
+          </div>`;
+        }
+
+        const clausesHtml = m.clauses.map((c, idx) =>
+          `<li class="doc-clause-item"><strong>${idx + 1}. ${escapeHtml(c.title)}:</strong> ${escapeHtml(c.text)}</li>`
+        ).join('');
+
+        function sigInner(mode, data) {
+          if (mode === 'draw' && data) {
+            return `<img src="${data}" alt="Digital signature" />`;
+          }
+          if (mode === 'type' && data) {
+            return `<span class="doc-sig-typed">${escapeHtml(data)}</span>`;
+          }
+          return '';
+        }
+
+        const contractorSignLabel = m.contractor.name || 'Authorized Contractor Representative';
+        const clientSignLabel = m.client.name || 'Client / Property Owner';
+
+        const signersRecorded = [];
+        if (m.contractorSigMode !== 'physical' && m.contractorSigData) signersRecorded.push(contractorSignLabel);
+        if (m.clientSigMode !== 'physical' && m.clientSigData) signersRecorded.push(clientSignLabel);
+
+        const auditHtml = m.hasAnyDigitalSig ? `
+          <div class="doc-audit-stamp">
+            <span><strong>E-Signature Verification:</strong> Recorded</span>
+            <span><strong>Signer(s):</strong> ${escapeHtml(signersRecorded.join(', '))}</span>
+            <span><strong>Timestamp:</strong> ${escapeHtml(state.auditTimestamp)}</span>
+            <span><strong>Signature ID:</strong> ${escapeHtml(state.auditId)}</span>
+          </div>` : '';
+
+        el('docContent').innerHTML = `
+          <div class="doc-header">
+            <div class="doc-header-left">
+              <div class="doc-category-tag">${escapeHtml(m.tpl.category)}</div>
+              <h1 class="doc-main-title">${escapeHtml(m.tpl.title)}</h1>
+              ${metaParts.length ? `<div class="doc-meta-line">${metaParts.join('')}</div>` : ''}
+            </div>
+            ${m.showLogo ? `<div class="doc-logo-box"><img src="${m.logoDataUrl}" alt="Company Logo" /></div>` : ''}
+          </div>
+
+          ${partiesHtml}
+          ${scopeHtml}
+
+          <div class="doc-section">
+            <h3 class="doc-section-title">Terms, Conditions &amp; Protections</h3>
+            <ol class="doc-clause-list">${clausesHtml}</ol>
+          </div>
+
+          <div class="doc-signatures">
+            <div class="doc-sig-box">
+              <div class="doc-sig-role">Contractor Signature</div>
+              <div class="doc-sig-render">${sigInner(m.contractorSigMode, m.contractorSigData)}</div>
+              <div class="doc-sig-caption">
+                <span>${escapeHtml(contractorSignLabel)}</span>
+                <span>Date: ${escapeHtml(m.docDate || '____________')}</span>
+              </div>
+            </div>
+            <div class="doc-sig-box">
+              <div class="doc-sig-role">Client Authorization &amp; Signature</div>
+              <div class="doc-sig-render">${sigInner(m.clientSigMode, m.clientSigData)}</div>
+              <div class="doc-sig-caption">
+                <span>${escapeHtml(clientSignLabel)}</span>
+                <span>Date: ${escapeHtml(m.docDate || '____________')}</span>
+              </div>
+            </div>
+          </div>
+
+          ${auditHtml}
+
+          <div class="doc-footer-disclaimer">
+            Generated via BuildWaivers.com self-service template software. BuildWaivers is not a law firm and provides no legal advice or guarantee of court enforceability. Consult a licensed attorney for state-specific requirements.
+          </div>
+        `;
+
+        saveDraftToLocalStorage();
+      }
+
+      /* =====================================================================
+         6. DRAFT AUTO-SAVE & PRO PROFILE AUTO-SAVE (LOCAL STORAGE)
+      ===================================================================== */
+      function saveDraftToLocalStorage() {
+        try {
+          const draft = {
+            fields: {},
+            toggles: {},
+            sigMode: state.sigMode,
+            sigDrawn: state.sigDrawn,
+            logoDataUrl: state.logoDataUrl,
+            auditId: state.auditId,
+            auditTimestamp: state.auditTimestamp
+          };
+          FIELD_IDS.forEach((id) => { if (el(id)) draft.fields[id] = el(id).value; });
+          TOGGLE_IDS.forEach((id) => { if (el(id)) draft.toggles[id] = el(id).checked; });
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        } catch (e) {}
+      }
+
+      function autoSaveProProfile() {
+        if (!isProTier()) return;
+        try {
+          const profile = {
+            contractorName: el('contractorName').value,
+            contractorPhone: el('contractorPhone').value,
+            contractorEmail: el('contractorEmail').value,
+            contractorAddress: el('contractorAddress').value,
+            contractorLicense: el('contractorLicense').value,
+            logoDataUrl: state.logoDataUrl
+          };
+          localStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(profile));
+        } catch (e) {}
+      }
+
+      function restoreSavedState() {
+        if (isProTier()) {
+          try {
+            const prof = JSON.parse(localStorage.getItem(PRO_PROFILE_KEY) || 'null');
+            if (prof) {
+              ['contractorName', 'contractorPhone', 'contractorEmail', 'contractorAddress', 'contractorLicense'].forEach((k) => {
+                if (prof[k] && el(k)) el(k).value = prof[k];
+              });
+              if (prof.logoDataUrl) setLogoPreview(prof.logoDataUrl);
+            }
+          } catch (e) {}
+        }
+
+        try {
+          const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+          if (draft) {
+            if (draft.fields) {
+              Object.keys(draft.fields).forEach((id) => {
+                if (el(id) && draft.fields[id] !== undefined) el(id).value = draft.fields[id];
+              });
+            }
+            if (draft.toggles) {
+              Object.keys(draft.toggles).forEach((id) => {
+                if (el(id)) el(id).checked = !!draft.toggles[id];
+              });
+            }
+            if (draft.logoDataUrl) setLogoPreview(draft.logoDataUrl);
+            if (draft.sigMode) state.sigMode = Object.assign(state.sigMode, draft.sigMode);
+            if (draft.sigDrawn) state.sigDrawn = Object.assign(state.sigDrawn, draft.sigDrawn);
+            if (draft.auditId) state.auditId = draft.auditId;
+            if (draft.auditTimestamp) state.auditTimestamp = draft.auditTimestamp;
+          }
+        } catch (e) {}
+
+        if (!el('docDate').value) {
+          const now = new Date();
+          const yyyy = now.getFullYear();
+          const mm = String(now.getMonth() + 1).padStart(2, '0');
+          const dd = String(now.getDate()).padStart(2, '0');
+          el('docDate').value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        syncSafeguardVisuals();
+        syncSignatureUI();
+        redrawRestoredCanvas('contractorCanvas', state.sigDrawn.contractor);
+        redrawRestoredCanvas('clientCanvas', state.sigDrawn.client);
+      }
+
+      function redrawRestoredCanvas(canvasId, dataUrl) {
+        if (!dataUrl) return;
+        const canvas = el(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        };
+        img.src = dataUrl;
+      }
+
+      function setLogoPreview(dataUrl) {
+        state.logoDataUrl = dataUrl || '';
+        const wrap = el('logoThumbWrap');
+        const img = el('logoThumbImg');
+        if (state.logoDataUrl) {
+          img.src = state.logoDataUrl;
+          wrap.classList.add('has-logo');
+        } else {
+          img.removeAttribute('src');
+          wrap.classList.remove('has-logo');
+        }
+      }
+
+      /* =====================================================================
+         7. INTERACTIVE SIGNATURE CANVASES (TOUCH + MOUSE)
+      ===================================================================== */
+      function setupSignaturePad(canvasId, party) {
+        const canvas = el(canvasId);
+        const ctx = canvas.getContext('2d');
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#0f172a';
+
+        let drawing = false;
+
+        function getPos(evt) {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+          return {
+            x: ((clientX - rect.left) / rect.width) * canvas.width,
+            y: ((clientY - rect.top) / rect.height) * canvas.height
+          };
+        }
+
+        function start(evt) {
+          evt.preventDefault();
+          drawing = true;
+          const p = getPos(evt);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+        }
+
+        function move(evt) {
+          if (!drawing) return;
+          evt.preventDefault();
+          const p = getPos(evt);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
+
+        function end() {
+          if (!drawing) return;
+          drawing = false;
+          state.sigDrawn[party] = canvas.toDataURL('image/png');
+          state.auditTimestamp = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+          renderPreview();
+        }
+
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', end);
+        canvas.addEventListener('touchstart', start, { passive: false });
+        canvas.addEventListener('touchmove', move, { passive: false });
+        canvas.addEventListener('touchend', end);
+      }
+
+      function clearSignaturePad(party) {
+        const canvas = el(party === 'contractor' ? 'contractorCanvas' : 'clientCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        state.sigDrawn[party] = '';
+        renderPreview();
+      }
+
+      function syncSafeguardVisuals() {
+        document.querySelectorAll('.safeguard-item').forEach((item) => {
+          const cb = item.querySelector('input[type="checkbox"]');
+          item.classList.toggle('active', !!(cb && cb.checked));
+        });
+        el('customerSigPanel').style.display = el('toggleCustomerEpad').checked ? 'flex' : 'none';
+      }
+
+      function syncSignatureUI() {
+        ['contractor', 'client'].forEach((party) => {
+          const mode = state.sigMode[party];
+          const tabs = document.querySelector(`.sig-mode-tabs[data-party="${party}"]`);
+          if (tabs) {
+            tabs.querySelectorAll('.sig-mode-btn').forEach((btn) => {
+              btn.classList.toggle('active', btn.dataset.mode === mode);
+            });
+          }
+          el(`${party}DrawWrap`).style.display = mode === 'draw' ? 'block' : 'none';
+          el(`${party}TypeWrap`).style.display = mode === 'type' ? 'flex' : 'none';
+        });
+      }
+
+      /* =====================================================================
+         8. POST-PAYMENT EXPORTS: US LETTER PDF (WITH FILLABLE DIGITAL SIGN),
+            MS WORD (.DOC), HIGH-RES PNG, AND DIRECT FILE SHARING
+      ===================================================================== */
+      function getFileBaseName() {
+        const tplKey = el('templateSelect').value || 'agreement';
+        const dateStr = el('docDate').value || new Date().toISOString().slice(0, 10);
+        return `BuildWaivers-${tplKey}-${dateStr}`;
+      }
+
+      async function captureCleanCardstockCanvas() {
+        const sheet = el('documentSheet');
+        sheet.classList.add('exporting-clean');
+        try {
+          const canvas = await html2canvas(sheet, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            logging: false
+          });
+          return canvas;
+        } finally {
+          sheet.classList.remove('exporting-clean');
+        }
+      }
+
+      async function buildPdfBlob() {
+        autoSaveProProfile();
+        const canvas = await captureCleanCardstockCanvas();
+        const imgDataUrl = canvas.toDataURL('image/png');
+        const imgBytes = await fetch(imgDataUrl).then((r) => r.arrayBuffer());
+
+        const { PDFDocument } = PDFLib;
+        const pdfDoc = await PDFDocument.create();
+        const pngImage = await pdfDoc.embedPng(imgBytes);
+
+        // Standard US Letter: 8.5" x 11" = 612 x 792 pt
+        const pageW = 612;
+        const pageH = 792;
+        const margin = 18;
+        const availW = pageW - margin * 2;
+        const availH = pageH - margin * 2;
+
+        const scale = Math.min(availW / pngImage.width, availH / pngImage.height);
+        const drawW = pngImage.width * scale;
+        const drawH = pngImage.height * scale;
+
+        const page = pdfDoc.addPage([pageW, pageH]);
+        page.drawImage(pngImage, {
+          x: (pageW - drawW) / 2,
+          y: pageH - margin - drawH,
+          width: drawW,
+          height: drawH
+        });
+
+        // Interactive AcroForm fillable signature fields if unsigned / physical line selected
+        const model = buildDocumentModel();
+        const form = pdfDoc.getForm();
+        if (model.clientSigMode === 'physical' || !model.clientSigData) {
+          const sigField = form.createTextField('Client_Digital_Signature');
+          sigField.setText('');
+          sigField.addToPage(page, {
+            x: pageW * 0.53,
+            y: Math.max(82, pageH - margin - drawH + 54),
+            width: 210,
+            height: 24,
+            borderWidth: 0
+          });
+        }
+        if (model.contractorSigMode === 'physical' || !model.contractorSigData) {
+          const cSigField = form.createTextField('Contractor_Digital_Signature');
+          cSigField.setText('');
+          cSigField.addToPage(page, {
+            x: pageW * 0.08,
+            y: Math.max(82, pageH - margin - drawH + 54),
+            width: 210,
+            height: 24,
+            borderWidth: 0
+          });
+        }
+
+        const pdfBytes = await pdfDoc.save();
+        return new Blob([pdfBytes], { type: 'application/pdf' });
+      }
+
+      async function exportPDF() {
+        if (!isPaidUser()) return openPaywall();
+        try {
+          showBanner('info', 'Generating print-ready US Letter PDF...');
+          const blob = await buildPdfBlob();
+          triggerDownload(blob, `${getFileBaseName()}.pdf`);
+          showBanner('success', 'US Letter PDF downloaded! Fillable digital signature lines are ready if left unsigned.');
+        } catch (err) {
+          console.error(err);
+          showBanner('error', 'Could not generate PDF. Please try again.');
+        }
+      }
+
+      function exportWord() {
+        if (!isPaidUser()) return openPaywall();
+        autoSaveProProfile();
+        const m = buildDocumentModel();
+
+        const metaRow = [
+          m.docDate ? `Date: ${escapeHtml(m.docDate)}` : '',
+          m.docNumber ? `Ref #: ${escapeHtml(m.docNumber)}` : ''
+        ].filter(Boolean).join(' &nbsp;|&nbsp; ');
+
+        const contractorLines = [
+          m.contractor.name ? `<strong>${escapeHtml(m.contractor.name)}</strong>` : '',
+          m.contractor.phone ? `Phone: ${escapeHtml(m.contractor.phone)}` : '',
+          m.contractor.email ? `Email: ${escapeHtml(m.contractor.email)}` : '',
+          m.contractor.address ? escapeHtml(m.contractor.address) : '',
+          m.contractor.license ? `License / Tax ID: ${escapeHtml(m.contractor.license)}` : ''
+        ].filter(Boolean).join('<br/>');
+
+        const clientLines = [
+          m.client.name ? `<strong>${escapeHtml(m.client.name)}</strong>` : '',
+          m.client.phone ? `Phone: ${escapeHtml(m.client.phone)}` : '',
+          m.client.email ? `Email: ${escapeHtml(m.client.email)}` : '',
+          m.client.jobAddress ? `Job Site: ${escapeHtml(m.client.jobAddress)}` : ''
+        ].filter(Boolean).join('<br/>');
+
+        const clausesWord = m.clauses.map((c, idx) =>
+          `<p style="margin:0 0 8pt;font-size:10.5pt;line-height:1.45;"><strong>${idx + 1}. ${escapeHtml(c.title)}:</strong> ${escapeHtml(c.text)}</p>`
+        ).join('');
+
+        function wordSig(mode, data) {
+          if (mode === 'draw' && data) return `<img src="${data}" height="46" alt="Signature" />`;
+          if (mode === 'type' && data) return `<span style="font-family:'Brush Script MT',cursive;font-size:20pt;">${escapeHtml(data)}</span>`;
+          return '<span style="color:#64748b;font-size:9pt;">[Type or Insert Digital Signature Here]</span>';
+        }
+
+        const wordHtml = `
+          <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+          <head>
+            <meta charset="utf-8" />
+            <title>${escapeHtml(m.tpl.title)}</title>
+            <style>
+              @page WordSection1 { size: 8.5in 11.0in; margin: 0.7in; }
+              div.WordSection1 { page: WordSection1; font-family: Calibri, Arial, sans-serif; color: #111827; }
+            </style>
+          </head>
+          <body>
+            <div class="WordSection1">
+              <table width="100%" cellspacing="0" cellpadding="0" style="border-bottom:2pt solid #0f172a;padding-bottom:10pt;margin-bottom:14pt;">
+                <tr>
+                  <td valign="top">
+                    <div style="font-size:8.5pt;font-weight:bold;text-transform:uppercase;color:#475569;">${escapeHtml(m.tpl.category)}</div>
+                    <div style="font-size:17pt;font-weight:bold;color:#0f172a;margin:3pt 0;">${escapeHtml(m.tpl.title)}</div>
+                    ${metaRow ? `<div style="font-size:9.5pt;color:#475569;">${metaRow}</div>` : ''}
+                  </td>
+                  ${m.showLogo ? `<td align="right" valign="top" width="160"><img src="${m.logoDataUrl}" width="135" alt="Logo" /></td>` : ''}
+                </tr>
+              </table>
+
+              ${(contractorLines || clientLines) ? `
+              <table width="100%" cellspacing="6" cellpadding="8" style="margin-bottom:12pt;">
+                <tr>
+                  ${contractorLines ? `<td valign="top" style="background:#f8fafc;border:1pt solid #cbd5e1;font-size:10pt;"><div style="font-size:8.5pt;font-weight:bold;color:#475569;text-transform:uppercase;margin-bottom:4pt;">Contractor / Service Provider</div>${contractorLines}</td>` : ''}
+                  ${clientLines ? `<td valign="top" style="background:#f8fafc;border:1pt solid #cbd5e1;font-size:10pt;"><div style="font-size:8.5pt;font-weight:bold;color:#475569;text-transform:uppercase;margin-bottom:4pt;">Client &amp; Job Site</div>${clientLines}</td>` : ''}
+                </tr>
+              </table>` : ''}
+
+              ${(m.scopeText || m.jobTotal) ? `
+              <h3 style="font-size:10.5pt;text-transform:uppercase;border-bottom:1pt solid #cbd5e1;padding-bottom:3pt;margin:10pt 0 6pt;">Scope of Work &amp; Project Details</h3>
+              ${m.scopeText ? `<p style="background:#f8fafc;padding:8pt;border-left:3pt solid #0f172a;font-size:10pt;white-space:pre-wrap;">${escapeHtml(m.scopeText)}</p>` : ''}
+              ${m.jobTotal ? `<p style="background:#0f172a;color:#ffffff;padding:8pt 10pt;font-weight:bold;font-size:11pt;">Agreed Estimate / Total Price: ${escapeHtml(m.jobTotal)}</p>` : ''}
+              ` : ''}
+
+              <h3 style="font-size:10.5pt;text-transform:uppercase;border-bottom:1pt solid #cbd5e1;padding-bottom:3pt;margin:12pt 0 8pt;">Terms, Conditions &amp; Protections</h3>
+              ${clausesWord}
+
+              <table width="100%" cellspacing="14" cellpadding="0" style="margin-top:20pt;border-top:1pt solid #cbd5e1;padding-top:12pt;">
+                <tr>
+                  <td width="50%" valign="bottom">
+                    <div style="font-size:8.5pt;font-weight:bold;color:#475569;text-transform:uppercase;">Contractor Signature</div>
+                    <div style="height:44pt;border-bottom:1pt solid #0f172a;padding-top:10pt;">${wordSig(m.contractorSigMode, m.contractorSigData)}</div>
+                    <div style="font-size:9pt;color:#475569;margin-top:4pt;">${escapeHtml(m.contractor.name || 'Contractor')} &nbsp;|&nbsp; Date: ${escapeHtml(m.docDate || '____________')}</div>
+                  </td>
+                  <td width="50%" valign="bottom">
+                    <div style="font-size:8.5pt;font-weight:bold;color:#475569;text-transform:uppercase;">Client Signature</div>
+                    <div style="height:44pt;border-bottom:1pt solid #0f172a;padding-top:10pt;">${wordSig(m.clientSigMode, m.clientSigData)}</div>
+                    <div style="font-size:9pt;color:#475569;margin-top:4pt;">${escapeHtml(m.client.name || 'Client')} &nbsp;|&nbsp; Date: ${escapeHtml(m.docDate || '____________')}</div>
+                  </td>
+                </tr>
+              </table>
+
+              ${m.hasAnyDigitalSig ? `<p style="margin-top:12pt;padding:6pt 8pt;border:1pt solid #cbd5e1;background:#f8fafc;font-size:8.5pt;color:#475569;"><strong>Digital Verification:</strong> ID ${escapeHtml(state.auditId)} &bull; Timestamp: ${escapeHtml(state.auditTimestamp)}</p>` : ''}
+
+              <p style="margin-top:14pt;font-size:8pt;color:#64748b;">Generated via BuildWaivers.com self-service template software. BuildWaivers is not a law firm and does not provide legal advice or guarantee court enforceability.</p>
+            </div>
+          </body>
+          </html>
+        `;
+
+        const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+        triggerDownload(blob, `${getFileBaseName()}.doc`);
+        showBanner('success', 'MS Word (.doc) file downloaded — ready for editing or digital signing in Word.');
+      }
+
+      async function exportPNG() {
+        if (!isPaidUser()) return openPaywall();
+        autoSaveProProfile();
+        try {
+          showBanner('info', 'Rendering high-resolution PNG...');
+          const canvas = await captureCleanCardstockCanvas();
+          canvas.toBlob((blob) => {
+            triggerDownload(blob, `${getFileBaseName()}.png`);
+            showBanner('success', 'High-resolution PNG image downloaded.');
+          }, 'image/png');
+        } catch (err) {
+          console.error(err);
+          showBanner('error', 'Could not export PNG. Please try again.');
+        }
+      }
+
+      async function shareDirectFile() {
+        if (!isPaidUser()) return openPaywall();
+        try {
+          const blob = await buildPdfBlob();
+          const fileName = `${getFileBaseName()}.pdf`;
+          const file = new File([blob], fileName, { type: 'application/pdf' });
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: buildDocumentModel().tpl.title,
+              text: 'Please review the attached agreement generated via BuildWaivers.com.',
+              files: [file]
+            });
+            showBanner('success', 'Document shared successfully.');
+          } else {
+            triggerDownload(blob, fileName);
+            showBanner('info', 'Direct file sharing is unavailable in this browser — PDF downloaded so you can attach it via SMS or Email.');
+          }
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            console.error(err);
+            showBanner('error', 'Share cancelled or unavailable on this device.');
+          }
+        }
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      /* =====================================================================
+         9. UI MODALS, BANNERS & EVENT WIRING
+      ===================================================================== */
+      function showBanner(type, message) {
+        const b = el('statusBanner');
+        b.className = `status-banner show ${type}`;
+        el('statusBannerMsg').textContent = message;
+      }
+
+      function openPaywall() {
+        saveDraftToLocalStorage();
+        trackPaywallTrigger();
+        el('logoLossAlert').classList.toggle('show', !!state.logoDataUrl);
+        el('paywallModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePaywall() {
+        el('paywallModal').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function applyPaidStateUI() {
+        const unlocked = isPaidUser();
+        const tier = getActiveTier();
+        document.body.classList.toggle('bw-paid-user', unlocked);
+
+        if (unlocked) {
+          const label =
+            tier === 'pro_annual' ? 'Pro Annual Active' :
+            tier === 'pro_monthly' ? 'Pro Monthly Active' :
+            'Single Export Unlocked';
+          el('tierStatusText').textContent = label;
+          el('singleResetRow').style.display = tier === 'single' ? 'flex' : 'none';
+          if (tier === 'pro_monthly' || tier === 'pro_annual') {
+            autoSaveProProfile();
+          }
+        } else {
+          el('singleResetRow').style.display = 'none';
+        }
+        renderPreview();
+      }
+
+      const LEGAL_COPY = {
+        terms: {
+          title: 'Terms of Service',
+          html: '<p>BuildWaivers.com provides self-service software and document formatting templates for independent contractors, tradespeople, and service providers. By using this site, you agree that all generated documents are provided "as is" without warranty of any kind.</p><p>You are solely responsible for reviewing, customizing, and confirming that any document complies with local, state, and federal laws prior to use. Payments are processed by Stripe. Single Export purchases cover one document session; Pro subscriptions grant unlimited exports while active.</p>'
+        },
+        privacy: {
+          title: 'Privacy Policy',
+          html: '<p>BuildWaivers.com operates as a client-side web application. Your form entries, uploaded logos, signatures, and Pro profile settings are stored locally in your own browser storage (localStorage) on your device and are not stored in a BuildWaivers customer database.</p><p>Payment processing and billing receipts are handled securely by Stripe. Basic anonymous usage events (such as paywall views) may be logged via Google Analytics to improve site performance.</p>'
+        },
+        disclaimer: {
+          title: 'Non-Legal Advice Disclaimer',
+          html: '<p>BuildWaivers.com is a self-service software and template generator. We are NOT a law firm, do not practice law, do not provide legal advice, and do not establish an attorney-client relationship.</p><p>No software can guarantee court enforceability. Contractor notice requirements, lien release statutes, cancellation periods, and liability waivers vary significantly by state. Always consult a licensed attorney in your jurisdiction for legal advice.</p>'
+        }
+      };
+
+      function bindEvents() {
+        el('footerYear').textContent = new Date().getFullYear();
+
+        FIELD_IDS.forEach((id) => {
+          const node = el(id);
+          if (!node) return;
+          node.addEventListener('input', renderPreview);
+          node.addEventListener('change', () => {
+            if (id === 'templateSelect') {
+              trackEvent('template_selected', { template: node.value });
+            }
+            renderPreview();
+          });
+        });
+
+        TOGGLE_IDS.forEach((id) => {
+          const node = el(id);
+          if (!node) return;
+          node.addEventListener('change', () => {
+            syncSafeguardVisuals();
+            renderPreview();
+          });
+        });
+
+        // Logo upload (pre-paywall tease)
+        el('logoInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            setLogoPreview(reader.result);
+            autoSaveProProfile();
+            renderPreview();
+          };
+          reader.readAsDataURL(file);
+        });
+
+        el('removeLogoBtn').addEventListener('click', () => {
+          el('logoInput').value = '';
+          setLogoPreview('');
+          autoSaveProProfile();
+          renderPreview();
+        });
+
+        // Signature mode tabs & clear buttons
+        document.querySelectorAll('.sig-mode-tabs').forEach((group) => {
+          const party = group.dataset.party;
+          group.querySelectorAll('.sig-mode-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.sigMode[party] = btn.dataset.mode;
+              syncSignatureUI();
+              renderPreview();
+            });
+          });
+        });
+
+        document.querySelectorAll('[data-clear]').forEach((btn) => {
+          btn.addEventListener('click', () => clearSignaturePad(btn.dataset.clear));
+        });
+
+        // Paywall & Export Buttons
+        el('generateDocBtn').addEventListener('click', openPaywall);
+        el('closePaywallBtn').addEventListener('click', closePaywall);
+        el('paywallModal').addEventListener('click', (e) => {
+          if (e.target === el('paywallModal')) closePaywall();
+        });
+
+        el('exportPdfBtn').addEventListener('click', exportPDF);
+        el('exportWordBtn').addEventListener('click', exportWord);
+        el('exportPngBtn').addEventListener('click', exportPNG);
+        el('shareFileBtn').addEventListener('click', shareDirectFile);
+
+        el('resetSingleBtn').addEventListener('click', () => {
+          localStorage.removeItem('bw_unlocked');
+          localStorage.removeItem('bw_tier');
+          applyPaidStateUI();
+          showBanner('info', 'Single Export session closed. Ready for your next document.');
+        });
+
+        // Save draft & track click right before leaving for Stripe Checkout
+        document.querySelectorAll('.js-stripe-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            saveDraftToLocalStorage();
+            trackEvent('checkout_tier_clicked', { tier: link.dataset.tier || 'unknown' });
+          });
+        });
+
+        // Banner & Legal Modals
+        el('closeBannerBtn').addEventListener('click', () => el('statusBanner').classList.remove('show'));
+
+        document.querySelectorAll('[data-legal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = LEGAL_COPY[btn.dataset.legal];
+            if (!item) return;
+            el('legalModalTitle').textContent = item.title;
+            el('legalModalBody').innerHTML = item.html;
+            el('legalModal').classList.add('open');
+          });
+        });
+        el('closeLegalBtn').addEventListener('click', () => el('legalModal').classList.remove('open'));
+        el('legalModal').addEventListener('click', (e) => {
+          if (e.target === el('legalModal')) el('legalModal').classList.remove('open');
+        });
+      }
+
+      /* =====================================================================
+         10. PART 6: STRIPE CHECKOUT VERIFICATION (NETLIFY FUNCTION HOOK)
+      ===================================================================== */
+      async function verifyStripePayment() {
+        const params = new URLSearchParams(window.location.search);
+        const sessionId = params.get('session_id');
+
+        if (sessionId) {
+          showBanner('info', 'Verifying your Stripe payment securely...');
+          try {
+            const res = await fetch(`/.netlify/functions/verify-payment?session_id=${encodeURIComponent(sessionId)}`);
+            const data = res.ok ? await res.json() : { paid: false };
+
+            if (data && data.paid) {
+              localStorage.setItem('bw_unlocked', 'true');
+              localStorage.setItem('bw_tier', data.tier || 'single');
+              if (data.customerEmail) {
+                localStorage.setItem('bw_customer_email', data.customerEmail);
+              }
+              window.history.replaceState({}, document.title, window.location.pathname);
+
+              const label =
+                data.tier === 'pro_annual' ? 'Pro Annual' :
+                data.tier === 'pro_monthly' ? 'Pro Monthly' :
+                'Single Export';
+
+              applyPaidStateUI();
+              showBanner('success', `Payment verified! Your ${label} access is now unlocked. Download your PDF, MS Word, or PNG below.`);
+              console.log('Verified tier active:', data.tier);
+              return;
+            } else {
+              window.history.replaceState({}, document.title, window.location.pathname);
+              showBanner('error', 'We could not verify this payment. If you just paid, please check your Stripe email receipt or contact support.');
+            }
+          } catch (err) {
+            console.error('Verification error:', err);
+            showBanner('error', 'Could not reach payment verification right now. Please refresh or check your Stripe email receipt.');
+          }
+        }
+
+        if (localStorage.getItem('bw_unlocked') === 'true') {
+          const tier = localStorage.getItem('bw_tier');
+          document.body.classList.add('bw-paid-user');
+          console.log('Verified tier active:', tier);
+        }
+        applyPaidStateUI();
+      }
+
+      /* =====================================================================
+         INIT (Resilient Three.js load on mobile + desktop)
+      ===================================================================== */
+      function bootThreeWhenReady(attempt) {
+        if (typeof THREE !== 'undefined') {
+          initThreeBackground();
+        } else if (attempt < 25) {
+          setTimeout(() => bootThreeWhenReady(attempt + 1), 150);
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        setupSignaturePad('contractorCanvas', 'contractor');
+        setupSignaturePad('clientCanvas', 'client');
+        bindEvents();
+        restoreSavedState();
+        verifyStripePayment();
+        bootThreeWhenReady(0);
+      });
+
+      window.addEventListener('load', () => {
+        bootThreeWhenReady(0);
+      });
+    })();
+  </script>
+</body>
+</html>
